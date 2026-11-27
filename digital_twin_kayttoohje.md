@@ -5,24 +5,117 @@ Tämä opas esittelee **Robot OLP Studio (6-DOF Industrial Twin)** -ohjelmiston 
 ---
 
 ## Sisällysluettelo
-1. [Järjestelmän arkkitehtuuri ja yleisnäkymä](#1-järjestelmän-arkkitehtuuri-ja-yleisnäkymä)
-2. [Päätyötilat (Workspaces)](#2-päätyötilat-workspaces)
-   - [Program (OLP) -työtila](#21-program-olp--etäohjelmointi)
-   - [Simulation -työtila](#22-simulation--liikeratasimulaatio)
-   - [Layout & Connections -työtila](#23-layout--connections--asettelu-ja-laitteisto)
-3. [Yläpalkki (Ribbon Bar) & Turvatoiminnot](#3-yläpalkki-ribbon-bar--turvatoiminnot)
-4. [3D-Simulaatiotila ja Katselutyökalut](#4-3d-simulaatiotila-ja-katselutyökalut)
-5. [Yhteyspalkki (Connection Bar)](#5-yhteyspalkki-connection-bar)
-6. [OLP Ohjelmointipaneeli (Statement Tree & Liikekäskyt)](#6-olp-ohjelmointipaneeli-statement-tree--liikekäskyt)
-7. [Simulaation ohjauspaneeli & Laitteistolähetys](#7-simulaation-ohjauspaneeli--laitteistolähetys)
-8. [Käsiajo (Jog Controls) & Nivelten säätö](#8-käsiajo-jog-controls--nivelten-säätö)
-9. [Laitteiston kalibrointi & Nollapisteen trimmi (Calibration Dialog)](#9-laitteiston-kalibrointi--nollapisteen-trimmi)
-10. [Työkalujen ja TCP:n määritys (Tool & End-Effector Setup)](#10-työkalujen-ja-tcpn-määritys)
-11. [Työkappaleiden asemointi ja kiinnittimet (Workpiece Transform)](#11-työkappaleiden-asemointi-ja-kiinnittimet)
+1. [Lataus GitHubista ja Käyttöönotto (Quickstart)](#1-lataus-githubista-ja-käyttöönotto)
+   - [Ohjelmiston lataus GitHubista](#11-ohjelmiston-lataus-githubista)
+   - [Järjestelmävaatimukset ja valmistelu](#12-järjestelmävaatimukset-ja-valmistelu)
+   - [Python-riippuvuuksien asennus](#13-python-riippuvuuksien-asennus)
+   - [Digitaalisen Kaksosen käynnistys](#14-digitaalisen-kaksosen-käynnistys)
+   - [Fyysisen Arduino-ohjaimen valmistelu](#15-fyysisen-arduino-ohjaimen-valmistelu)
+2. [Järjestelmän arkkitehtuuri ja yleisnäkymä](#2-järjestelmän-arkkitehtuuri-ja-yleisnäkymä)
+3. [Päätyötilat (Workspaces)](#3-päätyötilat-workspaces)
+   - [Program (OLP) -työtila](#31-program-olp--etäohjelmointi)
+   - [Simulation -työtila](#32-simulation--liikeratasimulaatio)
+   - [Layout & Connections -työtila](#33-layout--connections--asettelu-ja-laitteisto)
+4. [Yläpalkki (Ribbon Bar) & Turvatoiminnot](#4-yläpalkki-ribbon-bar--turvatoiminnot)
+5. [3D-Simulaatiotila ja Katselutyökalut](#5-3d-simulaatiotila-ja-katselutyökalut)
+6. [Yhteyspalkki (Connection Bar)](#6-yhteyspalkki-connection-bar)
+7. [OLP Ohjelmointipaneeli (Statement Tree & Liikekäskyt)](#7-olp-ohjelmointipaneeli-statement-tree--liikekäskyt)
+8. [Simulaation ohjauspaneeli & Laitteistolähetys](#8-simulaation-ohjauspaneeli--laitteistolähetys)
+9. [Käsiajo (Jog Controls) & Nivelten säätö](#9-käsiajo-jog-controls--nivelten-säätö)
+10. [Laitteiston kalibrointi & Nollapisteen trimmi (Calibration Dialog)](#10-laitteiston-kalibrointi--nollapisteen-trimmi)
+11. [Työkalujen ja TCP:n määritys (Tool & End-Effector Setup)](#11-työkalujen-ja-tcpn-määritys)
+12. [Työkappaleiden asemointi ja kiinnittimet (Workpiece Transform)](#12-työkappaleiden-asemointi-ja-kiinnittimet)
+13. [Yhteenveto & Pikaopas uuden ohjelman luontiin](#13-yhteenveto--pikaopas-uuden-ohjelman-luontiin)
 
 ---
 
-## 1. Järjestelmän arkkitehtuuri ja yleisnäkymä
+## 1. Lataus GitHubista ja Käyttöönotto
+
+### 1.1 Ohjelmiston lataus GitHubista
+
+Projektin täysi lähdekoodi, 3D-mallit ja Arduino-ohjelmisto sijaitsevat GitHubissa:  
+🔗 **`https://github.com/naaarezai/arduino`**
+
+Voit ladata ohjelmiston käyttöösi kahdella eri tavalla:
+
+#### Tapa A: Suora ZIP-lataus selaimella (Helpoin tapa – ei vaadi Gitiä)
+1. Avaa nettiselaimella osoite: **`https://github.com/naaarezai/arduino`**
+2. Klikkaa vihreää **`<> Code`** -painiketta sivun yläoikealla.
+3. Valitse ponnahdusvalikosta **`Download ZIP`**.
+4. Kun lataus on valmis, etsi tiedosto `arduino-main.zip` Lataukset (Downloads) -kansiostasi.
+5. Klikkaa tiedostoa hiiren oikealla painikkeella ja valitse **`Pura kaikki... (Extract All)`** haluamaasi kansioon.
+
+#### Tapa B: Kloonaus Git-komentorivillä (Suositeltu)
+Avaa PowerShell tai komentokehote (CMD) ja suorita seuraava komento:
+```bash
+git clone https://github.com/naaarezai/arduino.git
+cd arduino
+```
+
+---
+
+### 1.2 Järjestelmävaatimukset ja valmistelu
+
+Varmista ennen ohjelmiston ajamista, että tietokoneellasi on:
+1. **Python (versio 3.10 tai uudempi)**:
+   - Lataa osoitteesta: [python.org](https://www.python.org/downloads/)
+   - > [!IMPORTANT]
+   - > **Tärkeä huomio asennusvaiheessa:** Laita ehdottomasti rasti ruutuun: **`Add Python to PATH`** (tai *"Add python.exe to PATH"*), jotta Python-komennot toimivat suoraan komentoriviltä!
+2. **Arduino IDE (Valinnainen)**:
+   - Tarvitaan vain, jos ohjataan fyysistä robottikäsivartta. Ladattavissa osoitteesta: [arduino.cc](https://www.arduino.cc/en/software)
+
+---
+
+### 1.3 Python-riippuvuuksien asennus
+
+Ohjelmisto tarvitsee muutaman standardin Python-kirjaston (PyQt5 graafiseen käyttöliittymään, PyVista 3D-grafiikkaan, pyserial ja bleak laiteyhteyksiin).
+
+Avaa PowerShell tai komentokehote projektikansiossa ja suorita:
+```bash
+pip install -r requirements.txt
+```
+
+Voit asentaa kirjastot myös suoralla komennolla:
+```bash
+pip install PyQt5 pyvista pyvistaqt numpy pyserial bleak markdown
+```
+
+---
+
+### 1.4 Digitaalisen Kaksosen käynnistys
+
+Voit avata ohjelmiston erittäin helposti:
+
+#### Tapa 1: Yhdellä klikkauksella (Windows)
+- Kaksoisnapsauta projektin pääkansiossa olevaa käynnistintä:  
+  👉 **`run_digital_twin.bat`**
+- Sovellus käynnistyy heti itsenäisesti.
+
+#### Tapa 2: Komentoriviltä
+```bash
+cd digital_twin
+python main.py
+```
+
+> [!NOTE]
+> **Käyttö ilman fyysistä robottia:**  
+> Digitaalista kaksosta voi käyttää ja ohjelmoida täysin itsenäisesti ilman fyysistä robottia. Ohjelma käynnistyy oletuksena **OFFLINE (Simulaatio)** -tilassa, jossa voit opettaa liikeratoja, ajaa virtuaalisia simulaatioita, testata laviointivelhoa ja viedä teollisuusrobottikoodia.
+
+---
+
+### 1.5 Fyysisen Arduino-ohjaimen ohjelmointi (Valinnainen)
+
+Kun haluat kytkeä fyysisen robottikäsivarren tietokoneeseen:
+1. Yhdistä Arduino USB-kaapelilla tietokoneeseen.
+2. Avaa Arduino IDE:ssä tiedosto:  
+   `arduino_firmware/arduino_arm_controller/arduino_arm_controller.ino`
+3. Valitse **Tools ➔ Board** (esim. *Arduino Uno* tai *Arduino Mega*) ja valitse oikea sarjaportti kohdasta **Tools ➔ Port**.
+4. Klikkaa nuolipainiketta **Upload** (Lataa koodi kortille).
+5. Avaa Digital Twin, siirry työtilaan **Layout & Connections** ja paina **Yhdistä (Online)**!
+
+---
+
+## 2. Järjestelmän arkkitehtuuri ja yleisnäkymä
 
 Robot OLP Studio toimii siltana virtuaalisen 3D-mallin ja fyysisen 6-akselisen nivelvarsirobotin välillä. Se noudattaa modernin teollisuusautomaation standardeja:
 
@@ -32,11 +125,11 @@ Robot OLP Studio toimii siltana virtuaalisen 3D-mallin ja fyysisen 6-akselisen n
 
 ---
 
-## 2. Päätyötilat (Workspaces)
+## 3. Päätyötilat (Workspaces)
 
 Käyttöliittymä jakautuu kolmeen optimoituun työtilaan, joita vaihdetaan yläreunan välilehdillä.
 
-### 2.1 Program (OLP) – Etäohjelmointi
+### 3.1 Program (OLP) – Etäohjelmointi
 
 ![Program OLP -työtila](screenshots/01_full_window_program_olp.png)
 
@@ -51,7 +144,7 @@ Käyttöliittymä jakautuu kolmeen optimoituun työtilaan, joita vaihdetaan ylä
 
 ---
 
-### 2.2 Simulation – Liikeratasimulaatio
+### 3.2 Simulation – Liikeratasimulaatio
 
 ![Simulation -työtila](screenshots/02_full_window_simulation.png)
 
@@ -66,7 +159,7 @@ Käyttöliittymä jakautuu kolmeen optimoituun työtilaan, joita vaihdetaan ylä
 
 ---
 
-### 2.3 Layout & Connections – Asettelu ja laitteisto
+### 3.3 Layout & Connections – Asettelu ja laitteisto
 
 ![Layout & Connections -työtila](screenshots/03_full_window_layout_connections.png)
 
@@ -75,7 +168,7 @@ Käyttöliittymä jakautuu kolmeen optimoituun työtilaan, joita vaihdetaan ylä
 
 ---
 
-## 3. Yläpalkki (Ribbon Bar) & Turvatoiminnot
+## 4. Yläpalkki (Ribbon Bar) & Turvatoiminnot
 
 ![Yläpalkki](screenshots/04_top_ribbon_workspace_bar.png)
 
@@ -94,7 +187,7 @@ Yläpalkki on aina näkyvissä riippumatta aktiivisesta työtilasta. Se sisält�
 
 ---
 
-## 4. 3D-Simulaatiotila ja Katselutyökalut
+## 5. 3D-Simulaatiotila ja Katselutyökalut
 
 3D-näkymässä renderöidään robottisolu, nivelvarsi, työpöytä, kiinnittimet ja työstettävät kappaleet millintarkasti.
 
@@ -112,9 +205,9 @@ Yläpalkki on aina näkyvissä riippumatta aktiivisesta työtilasta. Se sisält�
 3. **Kappaleet (Pikavalikko)**:
    - Lataa valmiita standardoituja esimerkkikappaleita: `Hitsauslevy (Weld Plate)`, `Laatikko (Box Fixture)`, tai `Putkiliitos (Pipe Joint)`.
 4. **Asemoi...**:
-   - Avaa työkappaleen siirto- ja kääntötyökalun ([Workpiece Transform Dialog](#11-työkappaleiden-asemointi-ja-kiinnittimet)).
+   - Avaa työkappaleen siirto- ja kääntötyökalun ([Workpiece Transform Dialog](#12-työkappaleiden-asemointi-ja-kiinnittimet)).
 5. **Tool & TCP...**:
-   - Avaa työkalupään ja Tool Center Pointin hallinnan ([Tool Manager Dialog](#10-työkalujen-ja-tcpn-määritys)).
+   - Avaa työkalupään ja Tool Center Pointin hallinnan ([Tool Manager Dialog](#11-työkalujen-ja-tcpn-määritys)).
 6. **Reach Envelope**:
    - Kytkee päälle/pois sinisen läpikuultavan puolipallon, joka kuvaa robotin maksimaalista kinemaattista ulottuvuutta (säde R ≈ 380 mm).
 7. **Interactive Gizmo**:
@@ -126,7 +219,7 @@ Yläpalkki on aina näkyvissä riippumatta aktiivisesta työtilasta. Se sisält�
 
 ---
 
-## 5. Yhteyspalkki (Connection Bar)
+## 6. Yhteyspalkki (Connection Bar)
 
 ![Yhteyspalkki](screenshots/07_connection_bar.png)
 
@@ -144,7 +237,7 @@ Yhteyspalkki vastaa tiedonsiirrosta fyysisen Arduino/ESP32-ohjainkortin ja PC-oh
 
 ---
 
-## 6. OLP Ohjelmointipaneeli (Statement Tree & Liikekäskyt)
+## 7. OLP Ohjelmointipaneeli (Statement Tree & Liikekäskyt)
 
 ![OLP Ohjelmointipaneeli](screenshots/08_statement_tree_olp_panel.png)
 
@@ -194,7 +287,7 @@ Lausekepuun sarakkeessa **Speed / Duration** ilmoitetaan sekä nopeusprosentti e
 
 ---
 
-## 7. Simulaation ohjauspaneeli & Laitteistolähetys
+## 8. Simulaation ohjauspaneeli & Laitteistolähetys
 
 ![Simulaatiopaneeli](screenshots/09_simulation_player_panel.png)
 
@@ -213,11 +306,11 @@ Simulaatiopaneeli mahdollistaa luodun OLP-ohjelman visuaalisen testauksen ja sen
 
 ---
 
-## 8. Käsiajo (Jog Controls) & Nivelten säätö
+## 9. Käsiajo (Jog Controls) & Nivelten säätö
 
 Robot OLP Studiossa on kaksi käsiajotapaa: kompakti karteesinen ajo ja täysi nivelpaneeli.
 
-### 8.1 Kompakti käsiajo (Compact Jog)
+### 9.1 Kompakti käsiajo (Compact Jog)
 ![Kompakti Jog-paneeli](screenshots/10_compact_jog_panel.png)
 
 - **Karteesinen suuntaliike (X, Y, Z)**:
@@ -229,7 +322,7 @@ Robot OLP Studiossa on kaksi käsiajotapaa: kompakti karteesinen ajo ja täysi n
   - Napeilla `+` ja `-` käännetään kutakin niveltä kerrallaan askelkoon ollessa `1°`, `5°` tai `15°`.
 - **`Opetusasento (Teach Current)`**: Luo suoraan uuden käskyn nykyiseen asentoon.
 
-### 8.2 Täysi nivelten säätöpaneeli (Joint Sliders)
+### 9.2 Täysi nivelten säätöpaneeli (Joint Sliders)
 ![Nivelten liukusäätimet](screenshots/11_joint_sliders_presets.png)
 
 - **Liukusäätimet**:
@@ -247,7 +340,7 @@ Robot OLP Studiossa on kaksi käsiajotapaa: kompakti karteesinen ajo ja täysi n
   - `Kurotus (Reach)`: Vaakasuora kurotus eteenpäin.
   - `Poiminta (Pick)`: Pystysuora tartunta-asento pöytätasoon.
 
-### 8.3 Arduinon S-Curve -pehmennys & Synkronoitu moninivelliike
+### 9.3 Arduinon S-Curve -pehmennys & Synkronoitu moninivelliike
 Fyysisen robotin moottoriohjaus sisältää teollisuusrobottien käyttämän **pehmeän kiihtyvyys- ja jarrutusrampin (S-Curve)**:
 * **🌊 Pehmeä liikkeellelähtö (Soft Acceleration):** Servot eivät rykäise täydellä nopeudella, vaan kiihtyvät tasaisesti nollasta ramppiparametrilla `accelStep = 0.015`.
 * **🪶 Pehmeä jarrutus (Deceleration Ramp):** Noin 6° – 8° ennen tavoitetta nopeus vaimenee tasaisesti nollaan estäen tärähdykset ja hammasrattaiden kulumisen.
@@ -256,7 +349,7 @@ Fyysisen robotin moottoriohjaus sisältää teollisuusrobottien käyttämän **p
 
 ---
 
-## 9. Laitteiston kalibrointi & Nollapisteen trimmi
+## 10. Laitteiston kalibrointi & Nollapisteen trimmi
 
 ![Kalibrointi-ikkuna](screenshots/12_dialog_calibration.png)
 
@@ -275,7 +368,7 @@ Kalibrointidialogi takaa, että digitaalisen kaksosen asennot vastaavat tarkasti
 
 ---
 
-## 10. Työkalujen ja TCP:n määritys
+## 11. Työkalujen ja TCP:n määritys
 
 ![Työkalujen hallinta](screenshots/13_dialog_tool_manager.png)
 
@@ -293,7 +386,7 @@ Robot OLP Studio tukee useita erilaisia työkalupäitä (End-Effectors):
 
 ---
 
-## 11. Työkappaleiden asemointi ja kiinnittimet
+## 12. Työkappaleiden asemointi ja kiinnittimet
 
 ![Työkappaleen asemointi](screenshots/14_dialog_workpiece_transform.png)
 
@@ -310,7 +403,7 @@ Tässä dialogissa asetetaan työpöydälle tuodut kappaleet oikeaan asentoon su
 
 ---
 
-## Yhteenveto & Pikaopas uuden ohjelman luontiin
+## 13. Yhteenveto & Pikaopas uuden ohjelman luontiin
 
 ```mermaid
 flowchart TD

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <title>Robot OLP Studio – Pika-asennus ja Käyttöönotto-opas</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 16mm 16mm 18mm 16mm;
+            @top-right {
+                content: "ROBOT OLP STUDIO 2.2 • KÄYTTÖÖNOTTO-OPAS";
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-size: 8pt;
+                color: #64748b;
+                font-weight: 600;
+            }
+            @bottom-right {
+                content: "Sivu " counter(page);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-size: 8pt;
+                color: #0284c7;
+                font-weight: 700;
+            }
+            @bottom-left {
+                content: "GitHub: naaarezai/arduino";
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-size: 8pt;
+                color: #94a3b8;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 9.5pt;
+            line-height: 1.5;
+            color: #1e293b;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-box {
+            background: linear-gradient(135deg, #090d16 0%, #111827 60%, #0369a1 100%);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 22px 24px;
+            margin-bottom: 18pt;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #38bdf8;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 8pt;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .header-title {
+            font-size: 20pt;
+            font-weight: 800;
+            margin: 0 0 6px 0;
+            line-height: 1.2;
+        }
+
+        .header-subtitle {
+            font-size: 10pt;
+            color: #94a3b8;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        h1, h2, h3, h4 {
+            color: #0f172a;
+            font-weight: 700;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+
+        h2 {
+            font-size: 12.5pt;
+            border-bottom: 1.5px solid #e2e8f0;
+            padding-bottom: 4px;
+            margin-top: 14pt;
+            margin-bottom: 8pt;
+            color: #0369a1;
+        }
+
+        h3 {
+            font-size: 10.5pt;
+            margin-top: 10pt;
+            margin-bottom: 4pt;
+            color: #1e293b;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 7pt;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 7pt;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 2.5pt;
+        }
+
+        code {
+            font-family: "Consolas", monospace;
+            font-size: 8.5pt;
+            background: #f1f5f9;
+            color: #0284c7;
+            padding: 2px 5px;
+            border-radius: 3px;
+            border: 1px solid #e2e8f0;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-family: "Consolas", monospace;
+            font-size: 8.5pt;
+            overflow-x: auto;
+            margin-bottom: 9pt;
+            border: 1px solid #1e293b;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            border: none;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8pt;
+            margin-bottom: 10pt;
+            font-size: 8.5pt;
+            page-break-inside: avoid;
+            break-inside: avoid;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: left;
+            padding: 6px 10px;
+            border: 1px solid #334155;
+        }
+
+        td {
+            padding: 5px 10px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .callout {
+            border-left: 4px solid #007acc;
+            background: #f0f9ff;
+            border-radius: 0 6px 6px 0;
+            padding: 8px 12px;
+            margin: 8pt 0 10pt 0;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .callout-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+        }
+
+        .callout-body {
+            font-size: 8.5pt;
+            color: #1e293b;
+        }
+
+        .callout-note { border-left-color: #0284c7; background: #f0f9ff; }
+        .callout-note .callout-title { color: #0284c7; }
+
+        .callout-important { border-left-color: #8b5cf6; background: #faf5ff; }
+        .callout-important .callout-title { color: #7c3aed; }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 12pt 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-box">
+        <div class="header-badge">ASENNUS- JA KÄYTTÖÖNOTTO-OPAS</div>
+        <div class="header-title">Robot OLP Studio & Digitaalinen Kaksonen</div>
+        <div class="header-subtitle">Ohjeet GitHub-lataamiseen, Python- ja Arduino-ympäristön valmisteluun sekä ohjelmiston käynnistämiseen.</div>
+    </div>
+
+    <h1>Robot OLP Studio – Pika-asennus ja Käyttöönotto-opas</h1>
+<p>Tämä opas neuvoo vaihe vaiheelta, miten <strong>Robot OLP Studio (6-DOF Digitaalinen Kaksonen)</strong> ladataan virallisesta GitHub-repositoriosta, miten tietokone valmistellaan ohjelmiston ajamista varten ja miten sovellus käynnistetään.</p>
+<hr />
+<h2>1. Ohjelmiston lataaminen GitHubista</h2>
+<p>Projektin virallinen GitHub-sivu:<br />
+🔗 <strong><a href="https://github.com/naaarezai/arduino">https://github.com/naaarezai/arduino</a></strong></p>
+<p>Voit valita itsellesi sopivamman lataustavan:</p>
+<h3>Tapa A: Suora ZIP-lataus selaimella (Suositeltu peruskäyttäjille – Ei vaadi Gitiä)</h3>
+<ol>
+<li>Avaa nettiselaimessasi osoite: <strong><code>https://github.com/naaarezai/arduino</code></strong></li>
+<li>Klikkaa sivun oikeasta yläreunasta vihreää <strong><code>&lt;&gt; Code</code></strong> -painiketta.</li>
+<li>Valitse avautuvasta pudotusvalikosta <strong><code>Download ZIP</code></strong>.</li>
+<li>Avaa tietokoneesi <em>Lataukset (Downloads)</em> -kansio ja etsi ladattu tiedosto (esim. <code>arduino-main.zip</code>).</li>
+<li>Klikkaa <code>.zip</code>-tiedostoa hiiren oikealla painikkeella ja valitse <strong><code>Pura kaikki... (Extract All)</code></strong>.</li>
+<li>Valitse kansio (esim. <code>C:\Users\Käyttäjä\Arduino</code>) ja pura tiedostot.</li>
+</ol>
+<h3>Tapa B: Kloonaus Git-komennolla (Suositeltu kehittäjille)</h3>
+<p>Avaa PowerShell, Windows Terminal tai komentokehote (CMD) ja aja komento:</p>
+<pre><code class="language-bash">git clone https://github.com/naaarezai/arduino.git
+cd arduino
+</code></pre>
+<hr />
+<h2>2. Esivaatimukset ja tietokoneen valmistelu</h2>
+<h3>2.1 Python-asennus (Versio 3.10 tai uudempi)</h3>
+<p>Ohjelmisto toimii Python 3 -ympäristössä:<br />
+1. Jos tietokoneellasi ei ole vielä Pythonia, lataa se osoitteesta: <strong><a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></strong><br />
+2. Suorita ladattu asennusohjelma (<code>python-3.x.x.exe</code>).<br />
+3. &gt; [!IMPORTANT]</p>
+<blockquote>
+<p><strong>KRIITTISEN TÄRKEÄ VAIHE ASENNUKSESSA:</strong><br />
+Laita asennusikkunan ensimmäisellä sivulla rasti ruutuun:<br />
+☑ <strong><code>Add python.exe to PATH</code></strong> (tai <em>"Add Python to PATH"</em>).<br />
+Tämä mahdollistaa Pythonin ja <code>pip</code>-pakettien ajamisen mistä tahansa komentorivi-ikkunasta.</p>
+</blockquote>
+<h3>2.2 Arduino IDE (Valinnainen – vain fyysiselle robotille)</h3>
+<p>Jos haluat kytkeä ja ohjata fyysistä robottikäsivartta, lataa Arduino IDE osoitteesta:<br />
+🔗 <strong><a href="https://www.arduino.cc/en/software">https://www.arduino.cc/en/software</a></strong></p>
+<hr />
+<h2>3. Python-kirjastojen (Riippuvuuksien) asennus</h2>
+<p>Digitaalinen kaksonen hyödyntää PyQt5:tä graafiseen käyttöliittymään, PyVistaa 3D-fysiikkanäkymään sekä sarja- ja Bluetooth-väyliä.</p>
+<ol>
+<li>Avaa komentorivi projektin kansiossa (paina kansiossa <code>Shift</code> + hiiren oikea painike ➔ <em>"Avaa PowerShell-ikkuna täällä"</em> tai <em>"Avaa terminaalissa"</em>).</li>
+<li>Asenna kaikki tarvittavat kirjastot komennolla:<br />
+<code>bash
+   pip install -r requirements.txt</code></li>
+<li>Voit asentaa paketit myös vaihtoehtoisesti suoraan nimillä:<br />
+<code>bash
+   pip install PyQt5 pyvista pyvistaqt numpy pyserial bleak markdown</code></li>
+</ol>
+<hr />
+<h2>4. Digitaalisen Kaksosen käynnistys</h2>
+<h3>Tapa 1: Pika-aloitus Windowsissa (Helpoin – Yhdellä klikkauksella)</h3>
+<p>Projektin pääkansiossa on valmis Windows-käynnistystiedosto:<br />
+👉 <strong>Kaksoisnapsauta tiedostoa: <code>run_digital_twin.bat</code></strong></p>
+<p>Ohjelmisto aukeaa heti itsenäiseen 3D-ikkunaan!</p>
+<h3>Tapa 2: Komentoriviltä</h3>
+<pre><code class="language-bash">cd digital_twin
+python main.py
+</code></pre>
+
+        <div class="callout callout-note">
+            <div class="callout-header">
+                <span class="callout-icon">ℹ️</span>
+                <span class="callout-title">HUOMIO</span>
+            </div>
+            <div class="callout-body"><br />
+<strong>Simulaation käyttö ilman robottia:</strong><br />
+Ohjelma käynnistyy oletuksena turvalliseen <strong>OFFLINE (Simulaatio)</strong> -tilaan. Voit heti suunnitella liikeratoja, testata törmäyksiä, kokeilla laviointivelhoa ja pyörittää 3D-mallia ilman mitään fyysisiä kaapeleita tai lisälaitteita.</div>
+        </div>
+        
+<hr />
+<h2>5. Fyysisen Arduinon ohjelmointi (Kun kytket oikean robotin)</h2>
+<ol>
+<li>Kytke Arduino PC:n USB-porttiin.</li>
+<li>Avaa Arduino IDE ja valitse valikosta: <code>File</code> ➔ <code>Open...</code></li>
+<li>Avaa projektikansiosta tiedosto:<br />
+<code>arduino_firmware/arduino_arm_controller/arduino_arm_controller.ino</code></li>
+<li>Valitse ylävalikosta:</li>
+<li><strong>Tools ➔ Board</strong>: Valitse korttisi (esim. <code>Arduino Uno</code> tai <code>Arduino Mega 2560</code>)</li>
+<li><strong>Tools ➔ Port</strong>: Valitse oikea sarjaportti (esim. <code>COM3</code>, <code>COM4</code> tms.)</li>
+<li>Paina pyöreää nuolipainiketta: <strong>Upload</strong> (Lataa koodi Arduinoon).</li>
+<li>Avaa nyt tietokoneella <strong>Robot OLP Studio</strong>:</li>
+<li>Valitse yläpalkista työtila: <strong><code>Layout &amp; Connections</code></strong></li>
+<li>Valitse yhteystapa: <strong><code>USB (Sarjaportti)</code></strong> tai langaton <strong><code>Bluetooth (BLE)</code></strong></li>
+<li>Paina vihreää <strong><code>Yhdistä (Online)</code></strong> -painiketta.</li>
+<li>Robotti on nyt valmis reaaliaikaiseen ajoon!</li>
+</ol>
+<hr />
+<h2>6. Vianmääritys ja usein kysytyt kysymykset</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ongelma</th>
+<th style="text-align: left;">Syy</th>
+<th style="text-align: left;">Ratkaisu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>'python' ei tunnisteta sisäiseksi tai ulkoiseksi komennoksi</code></td>
+<td style="text-align: left;">Pythonia asennettaessa ei valittu <code>Add Python to PATH</code>.</td>
+<td style="text-align: left;">Avaa Python-asennusohjelma uudelleen, valitse <em>Modify</em> ja varmista, että <em>Add Python to PATH</em> on valittuna.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ModuleNotFoundError: No module named 'PyQt5'</code></td>
+<td style="text-align: left;">Python-kirjastot puuttuvat.</td>
+<td style="text-align: left;">Aja komentorivillä: <code>pip install -r requirements.txt</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sarjaportti ei löydy Digital Twinissä</td>
+<td style="text-align: left;">USB-kaapeli irti tai Arduino IDE:n Serial Monitor on auki.</td>
+<td style="text-align: left;">Sulje Arduino IDE:n sarjamonitori (vain yksi ohjelma voi käyttää porttia kerrallaan) ja paina Digital Twinissä <em>Etsi portit</em>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Servot liikkuvat väärään suuntaan</td>
+<td style="text-align: left;">Servomoottorin fyysinen asennuskulma peilikuvana.</td>
+<td style="text-align: left;">Laita ruksi ruutuun kyseisen akselin kohdalla: <strong><code>Inv</code></strong> (kääntää liikesuunnan peilikuvaksi).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Robot OLP Studio 2.2 • 6-DOF Industrial Twin • Marraskuu 2026</em></p>
+</body>
+</html>

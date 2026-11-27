@@ -579,23 +579,102 @@
 <hr />
 <h2 id="sisallysluettelo">Sisällysluettelo</h2>
 <ol>
-<li><a href="#1-järjestelmän-arkkitehtuuri-ja-yleisnäkymä">Järjestelmän arkkitehtuuri ja yleisnäkymä</a></li>
-<li><a href="#2-päätyötilat-workspaces">Päätyötilat (Workspaces)</a></li>
-<li><a href="#21-program-olp--etäohjelmointi">Program (OLP) -työtila</a></li>
-<li><a href="#22-simulation--liikeratasimulaatio">Simulation -työtila</a></li>
-<li><a href="#23-layout--connections--asettelu-ja-laitteisto">Layout &amp; Connections -työtila</a></li>
-<li><a href="#3-yläpalkki-ribbon-bar--turvatoiminnot">Yläpalkki (Ribbon Bar) &amp; Turvatoiminnot</a></li>
-<li><a href="#4-3d-simulaatiotila-ja-katselutyökalut">3D-Simulaatiotila ja Katselutyökalut</a></li>
-<li><a href="#5-yhteyspalkki-connection-bar">Yhteyspalkki (Connection Bar)</a></li>
-<li><a href="#6-olp-ohjelmointipaneeli-statement-tree--liikekäskyt">OLP Ohjelmointipaneeli (Statement Tree &amp; Liikekäskyt)</a></li>
-<li><a href="#7-simulaation-ohjauspaneeli--laitteistolähetys">Simulaation ohjauspaneeli &amp; Laitteistolähetys</a></li>
-<li><a href="#8-käsiajo-jog-controls--nivelten-säätö">Käsiajo (Jog Controls) &amp; Nivelten säätö</a></li>
-<li><a href="#9-laitteiston-kalibrointi--nollapisteen-trimmi">Laitteiston kalibrointi &amp; Nollapisteen trimmi (Calibration Dialog)</a></li>
-<li><a href="#10-työkalujen-ja-tcpn-määritys">Työkalujen ja TCP:n määritys (Tool &amp; End-Effector Setup)</a></li>
-<li><a href="#11-työkappaleiden-asemointi-ja-kiinnittimet">Työkappaleiden asemointi ja kiinnittimet (Workpiece Transform)</a></li>
+<li><a href="#1-lataus-githubista-ja-käyttöönotto">Lataus GitHubista ja Käyttöönotto (Quickstart)</a></li>
+<li><a href="#11-ohjelmiston-lataus-githubista">Ohjelmiston lataus GitHubista</a></li>
+<li><a href="#12-järjestelmävaatimukset-ja-valmistelu">Järjestelmävaatimukset ja valmistelu</a></li>
+<li><a href="#13-python-riippuvuuksien-asennus">Python-riippuvuuksien asennus</a></li>
+<li><a href="#14-digitaalisen-kaksosen-käynnistys">Digitaalisen Kaksosen käynnistys</a></li>
+<li><a href="#15-fyysisen-arduino-ohjaimen-valmistelu">Fyysisen Arduino-ohjaimen valmistelu</a></li>
+<li><a href="#2-järjestelmän-arkkitehtuuri-ja-yleisnäkymä">Järjestelmän arkkitehtuuri ja yleisnäkymä</a></li>
+<li><a href="#3-päätyötilat-workspaces">Päätyötilat (Workspaces)</a></li>
+<li><a href="#31-program-olp--etäohjelmointi">Program (OLP) -työtila</a></li>
+<li><a href="#32-simulation--liikeratasimulaatio">Simulation -työtila</a></li>
+<li><a href="#33-layout--connections--asettelu-ja-laitteisto">Layout &amp; Connections -työtila</a></li>
+<li><a href="#4-yläpalkki-ribbon-bar--turvatoiminnot">Yläpalkki (Ribbon Bar) &amp; Turvatoiminnot</a></li>
+<li><a href="#5-3d-simulaatiotila-ja-katselutyökalut">3D-Simulaatiotila ja Katselutyökalut</a></li>
+<li><a href="#6-yhteyspalkki-connection-bar">Yhteyspalkki (Connection Bar)</a></li>
+<li><a href="#7-olp-ohjelmointipaneeli-statement-tree--liikekäskyt">OLP Ohjelmointipaneeli (Statement Tree &amp; Liikekäskyt)</a></li>
+<li><a href="#8-simulaation-ohjauspaneeli--laitteistolähetys">Simulaation ohjauspaneeli &amp; Laitteistolähetys</a></li>
+<li><a href="#9-käsiajo-jog-controls--nivelten-säätö">Käsiajo (Jog Controls) &amp; Nivelten säätö</a></li>
+<li><a href="#10-laitteiston-kalibrointi--nollapisteen-trimmi">Laitteiston kalibrointi &amp; Nollapisteen trimmi (Calibration Dialog)</a></li>
+<li><a href="#11-työkalujen-ja-tcpn-määritys">Työkalujen ja TCP:n määritys (Tool &amp; End-Effector Setup)</a></li>
+<li><a href="#12-työkappaleiden-asemointi-ja-kiinnittimet">Työkappaleiden asemointi ja kiinnittimet (Workpiece Transform)</a></li>
+<li><a href="#13-yhteenveto--pikaopas-uuden-ohjelman-luontiin">Yhteenveto &amp; Pikaopas uuden ohjelman luontiin</a></li>
 </ol>
 <hr />
-<h2 id="1-jarjestelman-arkkitehtuuri-ja-yleisnakyma">1. Järjestelmän arkkitehtuuri ja yleisnäkymä</h2>
+<h2 id="1-lataus-githubista-ja-kayttoonotto">1. Lataus GitHubista ja Käyttöönotto</h2>
+<h3 id="11-ohjelmiston-lataus-githubista">1.1 Ohjelmiston lataus GitHubista</h3>
+<p>Projektin täysi lähdekoodi, 3D-mallit ja Arduino-ohjelmisto sijaitsevat GitHubissa:<br />
+🔗 <strong><code>https://github.com/naaarezai/arduino</code></strong></p>
+<p>Voit ladata ohjelmiston käyttöösi kahdella eri tavalla:</p>
+<h4 id="tapa-a-suora-zip-lataus-selaimella-helpoin-tapa-ei-vaadi-gitia">Tapa A: Suora ZIP-lataus selaimella (Helpoin tapa – ei vaadi Gitiä)</h4>
+<ol>
+<li>Avaa nettiselaimella osoite: <strong><code>https://github.com/naaarezai/arduino</code></strong></li>
+<li>Klikkaa vihreää <strong><code>&lt;&gt; Code</code></strong> -painiketta sivun yläoikealla.</li>
+<li>Valitse ponnahdusvalikosta <strong><code>Download ZIP</code></strong>.</li>
+<li>Kun lataus on valmis, etsi tiedosto <code>arduino-main.zip</code> Lataukset (Downloads) -kansiostasi.</li>
+<li>Klikkaa tiedostoa hiiren oikealla painikkeella ja valitse <strong><code>Pura kaikki... (Extract All)</code></strong> haluamaasi kansioon.</li>
+</ol>
+<h4 id="tapa-b-kloonaus-git-komentorivilla-suositeltu">Tapa B: Kloonaus Git-komentorivillä (Suositeltu)</h4>
+<p>Avaa PowerShell tai komentokehote (CMD) ja suorita seuraava komento:</p>
+<pre><code class="language-bash">git clone https://github.com/naaarezai/arduino.git
+cd arduino
+</code></pre>
+<hr />
+<h3 id="12-jarjestelmavaatimukset-ja-valmistelu">1.2 Järjestelmävaatimukset ja valmistelu</h3>
+<p>Varmista ennen ohjelmiston ajamista, että tietokoneellasi on:<br />
+1. <strong>Python (versio 3.10 tai uudempi)</strong>:<br />
+   - Lataa osoitteesta: <a href="https://www.python.org/downloads/">python.org</a><br />
+   - &gt; [!IMPORTANT]<br />
+   - &gt; <strong>Tärkeä huomio asennusvaiheessa:</strong> Laita ehdottomasti rasti ruutuun: <strong><code>Add Python to PATH</code></strong> (tai <em>"Add python.exe to PATH"</em>), jotta Python-komennot toimivat suoraan komentoriviltä!<br />
+2. <strong>Arduino IDE (Valinnainen)</strong>:<br />
+   - Tarvitaan vain, jos ohjataan fyysistä robottikäsivartta. Ladattavissa osoitteesta: <a href="https://www.arduino.cc/en/software">arduino.cc</a></p>
+<hr />
+<h3 id="13-python-riippuvuuksien-asennus">1.3 Python-riippuvuuksien asennus</h3>
+<p>Ohjelmisto tarvitsee muutaman standardin Python-kirjaston (PyQt5 graafiseen käyttöliittymään, PyVista 3D-grafiikkaan, pyserial ja bleak laiteyhteyksiin).</p>
+<p>Avaa PowerShell tai komentokehote projektikansiossa ja suorita:</p>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<p>Voit asentaa kirjastot myös suoralla komennolla:</p>
+<pre><code class="language-bash">pip install PyQt5 pyvista pyvistaqt numpy pyserial bleak markdown
+</code></pre>
+<hr />
+<h3 id="14-digitaalisen-kaksosen-kaynnistys">1.4 Digitaalisen Kaksosen käynnistys</h3>
+<p>Voit avata ohjelmiston erittäin helposti:</p>
+<h4 id="tapa-1-yhdella-klikkauksella-windows">Tapa 1: Yhdellä klikkauksella (Windows)</h4>
+<ul>
+<li>Kaksoisnapsauta projektin pääkansiossa olevaa käynnistintä:<br />
+  👉 <strong><code>run_digital_twin.bat</code></strong></li>
+<li>Sovellus käynnistyy heti itsenäisesti.</li>
+</ul>
+<h4 id="tapa-2-komentorivilta">Tapa 2: Komentoriviltä</h4>
+<pre><code class="language-bash">cd digital_twin
+python main.py
+</code></pre>
+
+        <div class="callout callout-note">
+            <div class="callout-header">
+                <span class="callout-icon">ℹ️</span>
+                <span class="callout-title">HUOMIO / TEKNINEN TAUSTA</span>
+            </div>
+            <div class="callout-body">
+                <br />
+<strong>Käyttö ilman fyysistä robottia:</strong><br />
+Digitaalista kaksosta voi käyttää ja ohjelmoida täysin itsenäisesti ilman fyysistä robottia. Ohjelma käynnistyy oletuksena <strong>OFFLINE (Simulaatio)</strong> -tilassa, jossa voit opettaa liikeratoja, ajaa virtuaalisia simulaatioita, testata laviointivelhoa ja viedä teollisuusrobottikoodia.
+            </div>
+        </div>
+        
+<hr />
+<h3 id="15-fyysisen-arduino-ohjaimen-ohjelmointi-valinnainen">1.5 Fyysisen Arduino-ohjaimen ohjelmointi (Valinnainen)</h3>
+<p>Kun haluat kytkeä fyysisen robottikäsivarren tietokoneeseen:<br />
+1. Yhdistä Arduino USB-kaapelilla tietokoneeseen.<br />
+2. Avaa Arduino IDE:ssä tiedosto:<br />
+<code>arduino_firmware/arduino_arm_controller/arduino_arm_controller.ino</code><br />
+3. Valitse <strong>Tools ➔ Board</strong> (esim. <em>Arduino Uno</em> tai <em>Arduino Mega</em>) ja valitse oikea sarjaportti kohdasta <strong>Tools ➔ Port</strong>.<br />
+4. Klikkaa nuolipainiketta <strong>Upload</strong> (Lataa koodi kortille).<br />
+5. Avaa Digital Twin, siirry työtilaan <strong>Layout &amp; Connections</strong> ja paina <strong>Yhdistä (Online)</strong>!</p>
+<hr />
+<h2 id="2-jarjestelman-arkkitehtuuri-ja-yleisnakyma">2. Järjestelmän arkkitehtuuri ja yleisnäkymä</h2>
 <p>Robot OLP Studio toimii siltana virtuaalisen 3D-mallin ja fyysisen 6-akselisen nivelvarsirobotin välillä. Se noudattaa modernin teollisuusautomaation standardeja:</p>
 <ul>
 <li><strong>Eteenpäin- ja käänteiskinematiikka (FK/IK)</strong>: Robotin kärjen (TCP, Tool Center Point) laskenta X, Y, Z -koordinaatistossa sekä nivelkulmien J1 – J6 ratkaiseminen reaaliaikaisesti.</li>
@@ -603,9 +682,9 @@
 <li><strong>Teollisuusrobotin koodivienti</strong>: Liikeradat voidaan kääntää suoraan teollisuusrobottien ohjelmointikielille (<strong>KUKA KRL</strong>, <strong>ABB RAPID</strong>, <strong>G-Code</strong>).</li>
 </ul>
 <hr />
-<h2 id="2-paatyotilat-workspaces">2. Päätyötilat (Workspaces)</h2>
+<h2 id="3-paatyotilat-workspaces">3. Päätyötilat (Workspaces)</h2>
 <p>Käyttöliittymä jakautuu kolmeen optimoituun työtilaan, joita vaihdetaan yläreunan välilehdillä.</p>
-<h3 id="21-program-olp-etaohjelmointi">2.1 Program (OLP) – Etäohjelmointi</h3>
+<h3 id="31-program-olp-etaohjelmointi">3.1 Program (OLP) – Etäohjelmointi</h3>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -640,7 +719,7 @@
 - Kouran (Gripper) avaaminen ja sulkeminen sekä odotusviiveiden asetus.<br />
 - Koodin kääntäminen teollisuusrobottien syntaksiin (KUKA / ABB).</p>
 <hr />
-<h3 id="22-simulation-liikeratasimulaatio">2.2 Simulation – Liikeratasimulaatio</h3>
+<h3 id="32-simulation-liikeratasimulaatio">3.2 Simulation – Liikeratasimulaatio</h3>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -675,7 +754,7 @@
 - Nopeusskaalaus (10 % – 200 %).<br />
 - <strong>Reaaliaikainen suoratoisto (Stream to Physical Robot)</strong>: mahdollistaa fyysisen robotin ajamisen täsmälleen virtuaalimallin tahtiin.</p>
 <hr />
-<h3 id="23-layout-connections-asettelu-ja-laitteisto">2.3 Layout &amp; Connections – Asettelu ja laitteisto</h3>
+<h3 id="33-layout-connections-asettelu-ja-laitteisto">3.3 Layout &amp; Connections – Asettelu ja laitteisto</h3>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -705,7 +784,7 @@ Tässä tilassa hallitaan solun laitteistoyhteyksiä, suoritetaan servokohtainen
         </div>
         
 <hr />
-<h2 id="3-ylapalkki-ribbon-bar-turvatoiminnot">3. Yläpalkki (Ribbon Bar) &amp; Turvatoiminnot</h2>
+<h2 id="4-ylapalkki-ribbon-bar-turvatoiminnot">4. Yläpalkki (Ribbon Bar) &amp; Turvatoiminnot</h2>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -775,7 +854,7 @@ Tässä tilassa hallitaan solun laitteistoyhteyksiä, suoritetaan servokohtainen
 </tbody>
 </table>
 <hr />
-<h2 id="4-3d-simulaatiotila-ja-katselutyokalut">4. 3D-Simulaatiotila ja Katselutyökalut</h2>
+<h2 id="5-3d-simulaatiotila-ja-katselutyokalut">5. 3D-Simulaatiotila ja Katselutyökalut</h2>
 <p>3D-näkymässä renderöidään robottisolu, nivelvarsi, työpöytä, kiinnittimet ja työstettävät kappaleet millintarkasti.</p>
 
         <div class="figure-container">
@@ -820,9 +899,9 @@ Tässä tilassa hallitaan solun laitteistoyhteyksiä, suoritetaan servokohtainen
 <li><strong>Kappaleet (Pikavalikko)</strong>:</li>
 <li>Lataa valmiita standardoituja esimerkkikappaleita: <code>Hitsauslevy (Weld Plate)</code>, <code>Laatikko (Box Fixture)</code>, tai <code>Putkiliitos (Pipe Joint)</code>.</li>
 <li><strong>Asemoi...</strong>:</li>
-<li>Avaa työkappaleen siirto- ja kääntötyökalun (<a href="#11-työkappaleiden-asemointi-ja-kiinnittimet">Workpiece Transform Dialog</a>).</li>
+<li>Avaa työkappaleen siirto- ja kääntötyökalun (<a href="#12-työkappaleiden-asemointi-ja-kiinnittimet">Workpiece Transform Dialog</a>).</li>
 <li><strong>Tool &amp; TCP...</strong>:</li>
-<li>Avaa työkalupään ja Tool Center Pointin hallinnan (<a href="#10-työkalujen-ja-tcpn-määritys">Tool Manager Dialog</a>).</li>
+<li>Avaa työkalupään ja Tool Center Pointin hallinnan (<a href="#11-työkalujen-ja-tcpn-määritys">Tool Manager Dialog</a>).</li>
 <li><strong>Reach Envelope</strong>:</li>
 <li>Kytkee päälle/pois sinisen läpikuultavan puolipallon, joka kuvaa robotin maksimaalista kinemaattista ulottuvuutta (säde R ≈ 380 mm).</li>
 <li><strong>Interactive Gizmo</strong>:</li>
@@ -833,7 +912,7 @@ Tässä tilassa hallitaan solun laitteistoyhteyksiä, suoritetaan servokohtainen
 <li>Näyttää reaaliaikaisesti työkalun kärjen sijainnin: <code>TCP: X: ... | Y: ... | Z: ... mm</code> sekä nivelasteet J1 – J6.</li>
 </ol>
 <hr />
-<h2 id="5-yhteyspalkki-connection-bar">5. Yhteyspalkki (Connection Bar)</h2>
+<h2 id="6-yhteyspalkki-connection-bar">6. Yhteyspalkki (Connection Bar)</h2>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -863,7 +942,7 @@ Tässä tilassa hallitaan solun laitteistoyhteyksiä, suoritetaan servokohtainen
 <li><code>End-Effector &amp; TCP Setup...</code>: Siirtyy työkalun säätöihin.</li>
 </ul>
 <hr />
-<h2 id="6-olp-ohjelmointipaneeli-statement-tree-liikekaskyt">6. OLP Ohjelmointipaneeli (Statement Tree &amp; Liikekäskyt)</h2>
+<h2 id="7-olp-ohjelmointipaneeli-statement-tree-liikekaskyt">7. OLP Ohjelmointipaneeli (Statement Tree &amp; Liikekäskyt)</h2>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -941,7 +1020,7 @@ Tässä tilassa hallitaan solun laitteistoyhteyksiä, suoritetaan servokohtainen
 <li><code>Vie G-Code</code>: Tuottaa CNC/3D-tulostusstandardin mukaista G-koodia.</li>
 </ul>
 <hr />
-<h2 id="7-simulaation-ohjauspaneeli-laitteistolahetys">7. Simulaation ohjauspaneeli &amp; Laitteistolähetys</h2>
+<h2 id="8-simulaation-ohjauspaneeli-laitteistolahetys">8. Simulaation ohjauspaneeli &amp; Laitteistolähetys</h2>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -982,9 +1061,9 @@ Kun tämä kytkin on aktiivinen ja laite on yhdistetty, PC lähettää jokaisell
 </li>
 </ul>
 <hr />
-<h2 id="8-kasiajo-jog-controls-nivelten-saato">8. Käsiajo (Jog Controls) &amp; Nivelten säätö</h2>
+<h2 id="9-kasiajo-jog-controls-nivelten-saato">9. Käsiajo (Jog Controls) &amp; Nivelten säätö</h2>
 <p>Robot OLP Studiossa on kaksi käsiajotapaa: kompakti karteesinen ajo ja täysi nivelpaneeli.</p>
-<h3 id="81-kompakti-kasiajo-compact-jog">8.1 Kompakti käsiajo (Compact Jog)</h3>
+<h3 id="91-kompakti-kasiajo-compact-jog">9.1 Kompakti käsiajo (Compact Jog)</h3>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -1011,7 +1090,7 @@ Kun tämä kytkin on aktiivinen ja laite on yhdistetty, PC lähettää jokaisell
 <li>Napeilla <code>+</code> ja <code>-</code> käännetään kutakin niveltä kerrallaan askelkoon ollessa <code>1°</code>, <code>5°</code> tai <code>15°</code>.</li>
 <li><strong><code>Opetusasento (Teach Current)</code></strong>: Luo suoraan uuden käskyn nykyiseen asentoon.</li>
 </ul>
-<h3 id="82-taysi-nivelten-saatopaneeli-joint-sliders">8.2 Täysi nivelten säätöpaneeli (Joint Sliders)</h3>
+<h3 id="92-taysi-nivelten-saatopaneeli-joint-sliders">9.2 Täysi nivelten säätöpaneeli (Joint Sliders)</h3>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -1044,14 +1123,14 @@ Kun tämä kytkin on aktiivinen ja laite on yhdistetty, PC lähettää jokaisell
 <li><code>Kurotus (Reach)</code>: Vaakasuora kurotus eteenpäin.</li>
 <li><code>Poiminta (Pick)</code>: Pystysuora tartunta-asento pöytätasoon.</li>
 </ul>
-<h3 id="83-arduinon-s-curve-pehmennys-synkronoitu-moninivelliike">8.3 Arduinon S-Curve -pehmennys &amp; Synkronoitu moninivelliike</h3>
+<h3 id="93-arduinon-s-curve-pehmennys-synkronoitu-moninivelliike">9.3 Arduinon S-Curve -pehmennys &amp; Synkronoitu moninivelliike</h3>
 <p>Fyysisen robotin moottoriohjaus sisältää teollisuusrobottien käyttämän <strong>pehmeän kiihtyvyys- ja jarrutusrampin (S-Curve)</strong>:<br />
 * <strong>🌊 Pehmeä liikkeellelähtö (Soft Acceleration):</strong> Servot eivät rykäise täydellä nopeudella, vaan kiihtyvät tasaisesti nollasta ramppiparametrilla <code>accelStep = 0.015</code>.<br />
 * <strong>🪶 Pehmeä jarrutus (Deceleration Ramp):</strong> Noin 6° – 8° ennen tavoitetta nopeus vaimenee tasaisesti nollaan estäen tärähdykset ja hammasrattaiden kulumisen.<br />
 * <strong>🤝 Synkronoitu moninivelajo (Coordinated Multi-Axis Motion):</strong> Jos useampi nivel kääntyy yhtä aikaa (esim. Olkapää 60° ja Ranne 15°), Arduino hidastaa lyhyemmän matkan tekevää niveltä suhteessa niin, että <strong>kaikki 6 niveltä aloittavat ja saapuvat tavoitteeseen täsmälleen samaan aikaan</strong>.<br />
 * <strong>⚡ Dynaamiset nopeuskomennot:</strong> Sarjaportin ja BLE-yhteyden kautta voidaan lähettää lennosta nopeuskomentoja (esim. <code>SPD:35</code> tai <code>SPEED:50</code>) säätämään maksiminopeutta ilman koodin uudelleenlatausta.</p>
 <hr />
-<h2 id="9-laitteiston-kalibrointi-nollapisteen-trimmi">9. Laitteiston kalibrointi &amp; Nollapisteen trimmi</h2>
+<h2 id="10-laitteiston-kalibrointi-nollapisteen-trimmi">10. Laitteiston kalibrointi &amp; Nollapisteen trimmi</h2>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -1082,7 +1161,7 @@ Kun tämä kytkin on aktiivinen ja laite on yhdistetty, PC lähettää jokaisell
 <li>Tallentaa kalibrointiarvot <code>calibration.json</code>-tiedostoon ja ohjainkortin muistiin.</li>
 </ol>
 <hr />
-<h2 id="10-tyokalujen-ja-tcpn-maaritys">10. Työkalujen ja TCP:n määritys</h2>
+<h2 id="11-tyokalujen-ja-tcpn-maaritys">11. Työkalujen ja TCP:n määritys</h2>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -1112,7 +1191,7 @@ Kun tämä kytkin on aktiivinen ja laite on yhdistetty, PC lähettää jokaisell
 <li>Työkalun kallistus- ja kiertokulmat ranteeseen nähden.</li>
 </ul>
 <hr />
-<h2 id="11-tyokappaleiden-asemointi-ja-kiinnittimet">11. Työkappaleiden asemointi ja kiinnittimet</h2>
+<h2 id="12-tyokappaleiden-asemointi-ja-kiinnittimet">12. Työkappaleiden asemointi ja kiinnittimet</h2>
 
         <div class="figure-container">
             <div class="figure-card">
@@ -1141,7 +1220,7 @@ Kun tämä kytkin on aktiivinen ja laite on yhdistetty, PC lähettää jokaisell
 <li>Tyhjentää kiinnittimen solusta.</li>
 </ul>
 <hr />
-<h2 id="yhteenveto-pikaopas-uuden-ohjelman-luontiin">Yhteenveto &amp; Pikaopas uuden ohjelman luontiin</h2>
+<h2 id="13-yhteenveto-pikaopas-uuden-ohjelman-luontiin">13. Yhteenveto &amp; Pikaopas uuden ohjelman luontiin</h2>
 <pre><code>&lt;div class="flowchart-container"&gt;
     &lt;div class="flow-step"&gt;
         &lt;div class="flow-num"&gt;1&lt;/div&gt;
