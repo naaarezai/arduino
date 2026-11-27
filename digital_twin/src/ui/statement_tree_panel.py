@@ -466,6 +466,19 @@ class PickAndPlaceDialog(QDialog):
                 QMessageBox.warning(self, "Ulottuvuusraja", f"Kappaleen {k + 1} siirtopiste ylittää robotin ulottuvuusalueen!\nKokeile pienempää siirtomatkaa tai matalampaa kuutiota.")
                 return
 
+            if self.tool_type == "GRIPPER":
+                # Koura auki (20°) lähestyttäessä ja laskeuduttaessa kuution luo
+                sol_app_pick = list(sol_app_pick); sol_app_pick[5] = 20
+                sol_pick = list(sol_pick); sol_pick[5] = 20
+
+                # Koura tiukasti kiinni (180°) nostettaessa ja siirrettäessä kuutiota pisteeseen B!
+                sol_ret_pick = list(sol_ret_pick); sol_ret_pick[5] = 180
+                sol_app_place = list(sol_app_place); sol_app_place[5] = 180
+                sol_place = list(sol_place); sol_place[5] = 180
+
+                # Koura auki (20°) kuution vapautuksen jälkeen nostettaessa ylös
+                sol_ret_place = list(sol_ret_place); sol_ret_place[5] = 20
+
             curr_seed = sol_ret_place
             steps_plan.append((k, sol_app_pick, sol_pick, sol_ret_pick, sol_app_place, sol_place, sol_ret_place, pick_z, place_z))
 
