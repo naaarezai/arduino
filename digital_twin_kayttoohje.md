@@ -25,7 +25,8 @@ Tämä opas esittelee **Robot OLP Studio (6-DOF Industrial Twin)** -ohjelmiston 
 10. [Laitteiston kalibrointi & Nollapisteen trimmi (Calibration Dialog)](#10-laitteiston-kalibrointi--nollapisteen-trimmi)
 11. [Työkalujen ja TCP:n määritys (Tool & End-Effector Setup)](#11-työkalujen-ja-tcpn-määritys)
 12. [Työkappaleiden asemointi ja kiinnittimet (Workpiece Transform)](#12-työkappaleiden-asemointi-ja-kiinnittimet)
-13. [Yhteenveto & Pikaopas uuden ohjelman luontiin](#13-yhteenveto--pikaopas-uuden-ohjelman-luontiin)
+13. [Riskienhallinta ja Turvallisuusarviointi (Risk Assessment Matrix)](#13-riskienhallinta-ja-turvallisuusarviointi)
+14. [Yhteenveto & Pikaopas uuden ohjelman luontiin](#14-yhteenveto--pikaopas-uuden-ohjelman-luontiin)
 
 ---
 
@@ -403,7 +404,31 @@ Tässä dialogissa asetetaan työpöydälle tuodut kappaleet oikeaan asentoon su
 
 ---
 
-## 13. Yhteenveto & Pikaopas uuden ohjelman luontiin
+## 13. Riskienhallinta ja Turvallisuusarviointi (Risk Assessment Matrix)
+
+Robottisolun, virtuaalisimulaation ja fyysisen laitteiston turvallisuusanalyysi perustuu standardoituun riskinarviointimalliin. Riskitaso määritetään todennäköisyyden ja vaikutuksen tulona:  
+**Riskitaso = Todennäköisyys (1–5) × Vaikutus (1–5)**
+
+- **1–6 (Matala riski, Vihreä):** Hyväksyttävä riski, normaali valvonta ja peruskäyttö riittävät.
+- **7–14 (Kohtalainen riski, Keltainen):** Vaatii ennaltaehkäiseviä suojatoimia, simulaatiotestausta ja ohjelmallisia estoja.
+- **15–25 (Korkea riski, Punainen):** Ei sallittu ilman tiukkoja turvatoimia (kuten Hätä-Seis ja mekaaniset suojat).
+
+### Riskienhallintataulukko:
+
+| Riski | Todennäköisyys (1–5) | Vaikutus (1–5) | Riskitaso (PxV) | Ennaltaehkäisevät toimet | Korjaavat toimet, jos riski toteutuu |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **1. Fyysinen törmäys työpöytään, esteeseen tai robotin itsetörmäys** | 3 | 4 | **12** (Kohtalainen) | Liikeratojen pakollinen ennakkotestaus 3D Digital Twin -simulaatiossa, automaattinen AABB-törmäystarkastus ja dynaaminen turvakorkeus (Z_safe). | Välitön **HÄTÄ-SEIS (Esc)** -pysäytys, virransyötön katkaisu servoilta, mekaanisen kunnon tarkastus ja paluu turvalliseen koti-asentoon (Home Pose). |
+| **2. Tiedonsiirtoyhteyden katkeaminen (BLE/USB) kesken ajon** | 3 | 3 | **9** (Kohtalainen) | Arduinon ohjelmistollinen watchdog / timeout-turvatoiminto, laadukas USB-kaapeli tai häiriötön BLE-yhteys lyhyellä lähetysetäisyydellä. | Arduino pysäyttää servot nykyiseen asentoon estäen hallitsemattoman liikkeen. Yhteyden uudelleenskannaus Digital Twinin *Layout & Connections* -paneelista. |
+| **3. Servomoottorien ylikuormitus, virranpuute tai ylikuumeneminen** | 3 | 3 | **9** (Kohtalainen) | Erillinen riittävä teholähde (5V / 4–6A) servoille (ei virransyöttöä Arduinon 5V-linjasta), S-Curve -pehmennysrampit virtapiikkien estämiseksi (`accelStep = 0.015`). | Servojen ajaminen kuormattomaan lepoasentoon (Ready/Home), jäähdytystauko, teholähteen jännitteen ja servokohtaisen virrankulutuksen tarkistus mittarilla. |
+| **4. Käyttäjän puristumis- tai satuttamistapaturma (Koneturvallisuus)** | 2 | 3 | **6** (Matala) | Turvaetäisyyden noudattaminen solun ollessa aktiivinen, alhaiset maksiminopeudet (25 % – 50 %) opetusvaiheessa ja näppäimistön Hätä-Seis (`Esc`) aina käden ulottuvilla. | Välitön hätäpysäytys (`Esc`), kouran vapauttaminen, tarvittavat ensiaputoimet ja tapaturman syyn analysointi ennen uudelleenkäynnistystä. |
+| **5. Kinematiikan singulaarisuus tai ulottuvuusrajan ylitys (IK Failure)** | 2 | 3 | **6** (Matala) | Kinematiikkamoottorin rajaprojisointi (Reach Envelope R ≈ 380 mm), ohjelmistolliset nivelrajat (0° – 180°) ja IK-solverin varoitukset ennen käskyn tallennusta. | Ohjelma hylkää virheellisen liikekäskyn ja antaa varoitusdialogin; siirretään tavoitepistettä saavutettavalle alueelle 3D Gizmolla tai karteesisella käsiajolla. |
+| **6. Python-riippuvuuksien tai ympäristön asennusvirhe** | 3 | 2 | **6** (Matala) | Valmis `requirements.txt`-tiedosto, yhden klikkauksen `run_digital_twin.bat` -käynnistin ja selkeät [kayttoonotto_ohje.pdf](file:///c:/Users/nasra/Downloads/Arduino/kayttoonotto_ohje.pdf) -ohjeet. | Pythonin PATH-ympäristömuuttujan korjaus, virtuaaliympäristön (`venv`) luominen ja puuttuvien kirjastojen asennus komennolla `pip install -r requirements.txt`. |
+| **7. Servojen nollapisteen tai linkuston ryömintä (Mekaaninen epätarkkuus)** | 3 | 2 | **6** (Matala) | Säännöllinen nollapisteen tarkastus Digital Twinin kalibrointityökalulla, trim-arvojen pysyvä tallennus `calibration.json`-profiiliin ja ruuviliitosten kiristys. | Kalibrointidialogin avaaminen (*Hardware Zero-Offset & Trim Calibration*), nollapisteen nopea hienosäätö (Trim ±30°) ja arvojen tallennus ohjainkortille. |
+| **8. Projektitiedostojen tai ohjelmoitujen liikeratojen katoaminen** | 1 | 4 | **4** (Matala) | Git-versionhallinnan käyttö (`origin/main`), JSON-ohjelmarakenteen automaattinen validointi ja säännöllinen tallennus (`Ctrl + S`). | Projektin palautus automaattisesta varmuuskopiosta tai aiemmasta Git-commitista. |
+
+---
+
+## 14. Yhteenveto & Pikaopas uuden ohjelman luontiin
 
 ```mermaid
 flowchart TD

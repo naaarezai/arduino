@@ -599,7 +599,8 @@
 <li><a href="#10-laitteiston-kalibrointi--nollapisteen-trimmi">Laitteiston kalibrointi &amp; Nollapisteen trimmi (Calibration Dialog)</a></li>
 <li><a href="#11-työkalujen-ja-tcpn-määritys">Työkalujen ja TCP:n määritys (Tool &amp; End-Effector Setup)</a></li>
 <li><a href="#12-työkappaleiden-asemointi-ja-kiinnittimet">Työkappaleiden asemointi ja kiinnittimet (Workpiece Transform)</a></li>
-<li><a href="#13-yhteenveto--pikaopas-uuden-ohjelman-luontiin">Yhteenveto &amp; Pikaopas uuden ohjelman luontiin</a></li>
+<li><a href="#13-riskienhallinta-ja-turvallisuusarviointi">Riskienhallinta ja Turvallisuusarviointi (Risk Assessment Matrix)</a></li>
+<li><a href="#14-yhteenveto--pikaopas-uuden-ohjelman-luontiin">Yhteenveto &amp; Pikaopas uuden ohjelman luontiin</a></li>
 </ol>
 <hr />
 <h2 id="1-lataus-githubista-ja-kayttoonotto">1. Lataus GitHubista ja Käyttöönotto</h2>
@@ -1220,7 +1221,95 @@ Kun tämä kytkin on aktiivinen ja laite on yhdistetty, PC lähettää jokaisell
 <li>Tyhjentää kiinnittimen solusta.</li>
 </ul>
 <hr />
-<h2 id="13-yhteenveto-pikaopas-uuden-ohjelman-luontiin">13. Yhteenveto &amp; Pikaopas uuden ohjelman luontiin</h2>
+<h2 id="13-riskienhallinta-ja-turvallisuusarviointi-risk-assessment-matrix">13. Riskienhallinta ja Turvallisuusarviointi (Risk Assessment Matrix)</h2>
+<p>Robottisolun, virtuaalisimulaation ja fyysisen laitteiston turvallisuusanalyysi perustuu standardoituun riskinarviointimalliin. Riskitaso määritetään todennäköisyyden ja vaikutuksen tulona:<br />
+<strong>Riskitaso = Todennäköisyys (1–5) × Vaikutus (1–5)</strong></p>
+<ul>
+<li><strong>1–6 (Matala riski, Vihreä):</strong> Hyväksyttävä riski, normaali valvonta ja peruskäyttö riittävät.</li>
+<li><strong>7–14 (Kohtalainen riski, Keltainen):</strong> Vaatii ennaltaehkäiseviä suojatoimia, simulaatiotestausta ja ohjelmallisia estoja.</li>
+<li><strong>15–25 (Korkea riski, Punainen):</strong> Ei sallittu ilman tiukkoja turvatoimia (kuten Hätä-Seis ja mekaaniset suojat).</li>
+</ul>
+<h3 id="riskienhallintataulukko">Riskienhallintataulukko:</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Riski</th>
+<th style="text-align: center;">Todennäköisyys (1–5)</th>
+<th style="text-align: center;">Vaikutus (1–5)</th>
+<th style="text-align: center;">Riskitaso (PxV)</th>
+<th style="text-align: left;">Ennaltaehkäisevät toimet</th>
+<th style="text-align: left;">Korjaavat toimet, jos riski toteutuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Fyysinen törmäys työpöytään, esteeseen tai robotin itsetörmäys</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>12</strong> (Kohtalainen)</td>
+<td style="text-align: left;">Liikeratojen pakollinen ennakkotestaus 3D Digital Twin -simulaatiossa, automaattinen AABB-törmäystarkastus ja dynaaminen turvakorkeus (Z_safe).</td>
+<td style="text-align: left;">Välitön <strong>HÄTÄ-SEIS (Esc)</strong> -pysäytys, virransyötön katkaisu servoilta, mekaanisen kunnon tarkastus ja paluu turvalliseen koti-asentoon (Home Pose).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Tiedonsiirtoyhteyden katkeaminen (BLE/USB) kesken ajon</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>9</strong> (Kohtalainen)</td>
+<td style="text-align: left;">Arduinon ohjelmistollinen watchdog / timeout-turvatoiminto, laadukas USB-kaapeli tai häiriötön BLE-yhteys lyhyellä lähetysetäisyydellä.</td>
+<td style="text-align: left;">Arduino pysäyttää servot nykyiseen asentoon estäen hallitsemattoman liikkeen. Yhteyden uudelleenskannaus Digital Twinin <em>Layout &amp; Connections</em> -paneelista.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Servomoottorien ylikuormitus, virranpuute tai ylikuumeneminen</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>9</strong> (Kohtalainen)</td>
+<td style="text-align: left;">Erillinen riittävä teholähde (5V / 4–6A) servoille (ei virransyöttöä Arduinon 5V-linjasta), S-Curve -pehmennysrampit virtapiikkien estämiseksi (<code>accelStep = 0.015</code>).</td>
+<td style="text-align: left;">Servojen ajaminen kuormattomaan lepoasentoon (Ready/Home), jäähdytystauko, teholähteen jännitteen ja servokohtaisen virrankulutuksen tarkistus mittarilla.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Käyttäjän puristumis- tai satuttamistapaturma (Koneturvallisuus)</strong></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>6</strong> (Matala)</td>
+<td style="text-align: left;">Turvaetäisyyden noudattaminen solun ollessa aktiivinen, alhaiset maksiminopeudet (25 % – 50 %) opetusvaiheessa ja näppäimistön Hätä-Seis (<code>Esc</code>) aina käden ulottuvilla.</td>
+<td style="text-align: left;">Välitön hätäpysäytys (<code>Esc</code>), kouran vapauttaminen, tarvittavat ensiaputoimet ja tapaturman syyn analysointi ennen uudelleenkäynnistystä.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Kinematiikan singulaarisuus tai ulottuvuusrajan ylitys (IK Failure)</strong></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>6</strong> (Matala)</td>
+<td style="text-align: left;">Kinematiikkamoottorin rajaprojisointi (Reach Envelope R ≈ 380 mm), ohjelmistolliset nivelrajat (0° – 180°) ja IK-solverin varoitukset ennen käskyn tallennusta.</td>
+<td style="text-align: left;">Ohjelma hylkää virheellisen liikekäskyn ja antaa varoitusdialogin; siirretään tavoitepistettä saavutettavalle alueelle 3D Gizmolla tai karteesisella käsiajolla.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Python-riippuvuuksien tai ympäristön asennusvirhe</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><strong>6</strong> (Matala)</td>
+<td style="text-align: left;">Valmis <code>requirements.txt</code>-tiedosto, yhden klikkauksen <code>run_digital_twin.bat</code> -käynnistin ja selkeät <a href="file:///c:/Users/nasra/Downloads/Arduino/kayttoonotto_ohje.pdf">kayttoonotto_ohje.pdf</a> -ohjeet.</td>
+<td style="text-align: left;">Pythonin PATH-ympäristömuuttujan korjaus, virtuaaliympäristön (<code>venv</code>) luominen ja puuttuvien kirjastojen asennus komennolla <code>pip install -r requirements.txt</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7. Servojen nollapisteen tai linkuston ryömintä (Mekaaninen epätarkkuus)</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><strong>6</strong> (Matala)</td>
+<td style="text-align: left;">Säännöllinen nollapisteen tarkastus Digital Twinin kalibrointityökalulla, trim-arvojen pysyvä tallennus <code>calibration.json</code>-profiiliin ja ruuviliitosten kiristys.</td>
+<td style="text-align: left;">Kalibrointidialogin avaaminen (<em>Hardware Zero-Offset &amp; Trim Calibration</em>), nollapisteen nopea hienosäätö (Trim ±30°) ja arvojen tallennus ohjainkortille.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8. Projektitiedostojen tai ohjelmoitujen liikeratojen katoaminen</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>4</strong> (Matala)</td>
+<td style="text-align: left;">Git-versionhallinnan käyttö (<code>origin/main</code>), JSON-ohjelmarakenteen automaattinen validointi ja säännöllinen tallennus (<code>Ctrl + S</code>).</td>
+<td style="text-align: left;">Projektin palautus automaattisesta varmuuskopiosta tai aiemmasta Git-commitista.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-yhteenveto-pikaopas-uuden-ohjelman-luontiin">14. Yhteenveto &amp; Pikaopas uuden ohjelman luontiin</h2>
 <pre><code>&lt;div class="flowchart-container"&gt;
     &lt;div class="flow-step"&gt;
         &lt;div class="flow-num"&gt;1&lt;/div&gt;
