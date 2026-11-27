@@ -159,6 +159,22 @@ def setup_dark_theme(app: QApplication) -> None:
             width: 0px;
             height: 0px;
         }}
+        QGroupBox {{
+            font-weight: 600;
+            font-size: 11px;
+            color: #e0e0e0;
+            border: 1px solid #3f3f46;
+            border-radius: 4px;
+            margin-top: 14px;
+            padding-top: 10px;
+        }}
+        QGroupBox::title {{
+            subcontrol-origin: margin;
+            subcontrol-position: top left;
+            left: 8px;
+            padding: 0 4px;
+            color: #4fc1ff;
+        }}
     """)
 
 

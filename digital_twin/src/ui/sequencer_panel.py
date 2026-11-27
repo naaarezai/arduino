@@ -9,11 +9,11 @@ from src.ui.qt_compat import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QTableWidget, QTableWidgetItem, QHeaderView, QGroupBox,
     QFileDialog, QMessageBox, QTimer, QRadioButton, QButtonGroup,
-    Qt, QColor
+    Qt, QColor, QFrame
 )
 
 
-class SequencerPanel(QGroupBox):
+class SequencerPanel(QFrame):
     """
     Panel for teaching robot trajectories (PTP & LINEAR waypoints),
     interpolating them in 3D simulation, visualizing the 3D trajectory path,
@@ -26,7 +26,7 @@ class SequencerPanel(QGroupBox):
                  on_trajectory_changed_fn: Optional[Callable[[List[Keyframe]], None]] = None,
                  on_execute_robot_fn: Optional[Callable[[List[List[int]]], None]] = None,
                  parent=None):
-        super().__init__("Liikesarjojen Opetus (OLP / Sequencer)", parent)
+        super().__init__(parent)
         self.kinematics = kinematics
         self.get_current_angles = get_current_angles_fn
         self.apply_angles = apply_angles_fn
@@ -46,8 +46,21 @@ class SequencerPanel(QGroupBox):
         self._init_ui()
 
     def _init_ui(self) -> None:
+        self.setObjectName("SequencerPanel")
+        self.setStyleSheet("""
+            QFrame#SequencerPanel {
+                background: #181818;
+                border: 1px solid #2d2d30;
+                border-radius: 4px;
+            }
+        """)
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(8, 8, 8, 8)
         layout.setSpacing(8)
+
+        title = QLabel("Liikesarjojen Opetus (OLP / Sequencer)")
+        title.setStyleSheet("font-weight: 600; font-size: 12px; color: #4fc1ff; margin-bottom: 2px;")
+        layout.addWidget(title)
 
         # Mode Selector: PTP vs. LINEAR
         mode_box = QHBoxLayout()

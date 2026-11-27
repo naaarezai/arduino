@@ -8,11 +8,11 @@ from src.core.kinematics import RobotKinematics
 from src.ui.qt_compat import (
     QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel,
     QPushButton, QSpinBox, QDoubleSpinBox, QGroupBox, QRadioButton,
-    QButtonGroup, Qt
+    QButtonGroup, Qt, QFrame
 )
 
 
-class XyzControllerPanel(QGroupBox):
+class XyzControllerPanel(QFrame):
     """
     Control card for Cartesian 3D jogging (Forward/Back, Left/Right, Up/Down, Pitch)
     using analytical Inverse Kinematics (IK).
@@ -22,7 +22,7 @@ class XyzControllerPanel(QGroupBox):
                  get_current_angles_fn: Callable[[], List[int]],
                  apply_angles_fn: Callable[[List[int]], None],
                  parent=None):
-        super().__init__("Avaruusohjaus XYZ & Hitsausliikkeet (IK)", parent)
+        super().__init__(parent)
         self.kinematics = kinematics
         self.get_current_angles = get_current_angles_fn
         self.apply_angles = apply_angles_fn
@@ -33,8 +33,21 @@ class XyzControllerPanel(QGroupBox):
         self._init_ui()
 
     def _init_ui(self) -> None:
+        self.setObjectName("XyzControllerPanel")
+        self.setStyleSheet("""
+            QFrame#XyzControllerPanel {
+                background: #181818;
+                border: 1px solid #2d2d30;
+                border-radius: 4px;
+            }
+        """)
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(8, 8, 8, 8)
         layout.setSpacing(8)
+
+        title = QLabel("Avaruusohjaus XYZ & Hitsausliikkeet (IK)")
+        title.setStyleSheet("font-weight: 600; font-size: 12px; color: #4fc1ff; margin-bottom: 2px;")
+        layout.addWidget(title)
 
         # 1. Step Size Selector Row
         step_box = QHBoxLayout()

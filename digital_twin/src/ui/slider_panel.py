@@ -6,17 +6,17 @@ from typing import List, Tuple
 from src.config import DEFAULT_HOME_ANGLES, JOINT_LIMITS, JOINT_NAMES
 from src.ui.qt_compat import (
     QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel,
-    QSlider, QSpinBox, QPushButton, QGroupBox, QCheckBox, Qt
+    QSlider, QSpinBox, QPushButton, QGroupBox, QCheckBox, Qt, QFrame
 )
 
 
-class SliderPanel(QGroupBox):
+class SliderPanel(QFrame):
     """
     Control card with 6 sliders, spinboxes, and presets for J1–J6.
     Emits angles_changed(list[int]) whenever an angle is adjusted.
     """
     def __init__(self, on_angles_changed_callback, parent=None):
-        super().__init__("Nivelten Ohjaus (Joint Control)", parent)
+        super().__init__(parent)
         self.on_angles_changed = on_angles_changed_callback
 
         self.sliders: List[QSlider] = []
@@ -27,8 +27,21 @@ class SliderPanel(QGroupBox):
         self._init_ui()
 
     def _init_ui(self) -> None:
+        self.setObjectName("SliderPanel")
+        self.setStyleSheet("""
+            QFrame#SliderPanel {
+                background: #181818;
+                border: 1px solid #2d2d30;
+                border-radius: 4px;
+            }
+        """)
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(10, 10, 10, 10)
         layout.setSpacing(10)
+
+        title = QLabel("Nivelten Ohjaus (Joint Control)")
+        title.setStyleSheet("font-weight: 600; font-size: 12px; color: #4fc1ff; margin-bottom: 2px;")
+        layout.addWidget(title)
 
         grid = QGridLayout()
         grid.setSpacing(8)
@@ -110,10 +123,26 @@ class SliderPanel(QGroupBox):
 
         layout.addLayout(grid)
 
-        # Preset buttons row
-        presets_box = QGroupBox("Pika-asennot (Presets)")
-        presets_layout = QHBoxLayout(presets_box)
-        presets_layout.setContentsMargins(4, 8, 4, 8)
+        # Preset buttons container
+        presets_box = QFrame()
+        presets_box.setObjectName("presets_box")
+        presets_box.setStyleSheet("""
+            QFrame#presets_box {
+                background: #252526;
+                border: 1px solid #333333;
+                border-radius: 4px;
+            }
+        """)
+        p_box_layout = QVBoxLayout(presets_box)
+        p_box_layout.setContentsMargins(8, 8, 8, 8)
+        p_box_layout.setSpacing(6)
+
+        lbl_presets = QLabel("⚡ Pika-asennot (Presets):")
+        lbl_presets.setStyleSheet("color: #cccccc; font-weight: 600; font-size: 11px;")
+        p_box_layout.addWidget(lbl_presets)
+
+        presets_layout = QHBoxLayout()
+        presets_layout.setSpacing(6)
 
         presets = [
             ("🏠 Koti (Home)", [90, 90, 90, 90, 90, 20]),
@@ -144,6 +173,7 @@ class SliderPanel(QGroupBox):
             btn.clicked.connect(lambda _, a=angles: self.set_angles(a))
             presets_layout.addWidget(btn)
 
+        p_box_layout.addLayout(presets_layout)
         layout.addWidget(presets_box)
 
     def _on_slider_changed(self, index: int, value: int) -> None:
