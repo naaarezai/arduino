@@ -67,18 +67,25 @@ Hitsauspolttimella työskenneltäessä käytössäsi ovat alan kehittyneimmät O
 
 ---
 
-### 4. 📦 Automaattinen Pick & Place -apuri (Kouralle & Imukupille)
-Yhdellä painikkeella avautuva velho tuottaa täyden 10-vaiheisen kappaleensiirtorutiinin:
-1. PTP-lähestyminen nostokorkeudelle
-2. LIN-laskeutuminen kappaleeseen
-3. Koura kiinni / Imu päälle
-4. Odotus / otteen vakiintuminen
-5. LIN-nosto pöydästä
-6. PTP-siirto asennuspaikan ylle
-7. LIN-lasku asennuspintaan
-8. Koura auki / Imu pois
-9. Odotus / vapautus
-10. LIN-nosto turvakorkeuteen
+### 4. 📦 Automaattinen Pick & Place ja Laviointi-/Pinoamisvelho (Palletizing & Stacking Wizard)
+Yhdellä painikkeella avautuva velho tuottaa täyden teollisuusluokan siirto- ja pinoamisrutiinin:
+* **Toimintatilat:**
+  1. **`📦 Rivi -> Pino`:** Hakee kappaleet linjalta tai syöttimestä ja pinoaa ne automaattisesti päällekkäin torniksi ($Z = Z_0 + k \times h$).
+  2. **`📤 Pino -> Rivi`:** Purkaa kuutiotornin ylhäältä alkaen ja asettaa ne vierekkäin pöydälle suoraan linjaan.
+  3. **`🏗️ Pino -> Pino`:** Siirtää olemassa olevan pinon toiseen paikkaan (ottaa huipulta ja kasaa uuteen pinoon alhaalta ylös).
+  4. **`➡️ Yksittäissiirto`:** Standardi 10-vaiheinen kappaleensiirtorutiini.
+* **Täysi 10-vaiheinen teollisuussekvenssi per kappale:**
+  1. PTP-lähestyminen turvakorkeudelle pinon yläpuolelle
+  2. LIN-laskeutuminen kappaleeseen
+  3. Koura kiinni / Imu päälle
+  4. Odotus / otteen vakiintuminen (500 ms)
+  5. LIN-nosto turvakorkeuteen
+  6. PTP-siirto jättökohteen ylle turvakorkeudessa
+  7. LIN-lasku kohteeseen tai pinon kerrokseen
+  8. Koura auki / Imu pois
+  9. Odotus / vapautus (300 ms)
+  10. LIN-nosto turvakorkeuteen pinon päältä
+* **Dynaaminen turvakorkeus ($Z_{\text{safe}}$):** Apuri laskee liikeradoille automaattisesti turvakorkeuden aina ylimmän pinon yläpuolelle estäen törmäykset viereisiin tai aiemmin pinottuihin kappaleisiin.
 
 ---
 
@@ -154,6 +161,8 @@ Sovellukseen on tehty laaja teollisuusluokan suorituskykyoptimointi:
 * **FXAA (Fast Approximate Anti-Aliasing):** Sahalaitojen poisto ilman GPU-kuormitusta.
 * **CSS-välimuisti:** Qt-tyylimäärittelyt päivittyvät vain tilan vaihtuessa, mikä vapauttaa CPU-resursseja.
 * **Turvallinen laiteyhteys (USB & BLE):** Erilliset taustasäikeet (`QThread`) hoitavat sekä USB-sarjaliikenteen (`pySerial`) että langattoman Bluetooth Low Energy -tiedonsiirron (`bleak`) Arduinolle kuristetulla taajuudella ilman käyttöliittymän nykimistä.
+* **S-Curve kiihtyvyys- ja jarrutusramppi:** Pehmeä kiihdytys nollasta ja pehmeä jarrutus lähestyttäessä tavoiteasentoa poistaa mekaaniset nykäykset ja servojen tärinän.
+* **Automaattinen kestoaikalaskenta:** Lausekepuussa käskyn nopeusprosenttia muuttamalla kestoaika `duration_ms` lasketaan ja päivitetään automaattisesti ($\text{kesto} = 1500\text{ ms} \times \frac{100}{\text{nopeus } \%}$), ja lineaariliikkeen `LIN` askelkoko skaalautuu vastaavasti.
 
 ---
 

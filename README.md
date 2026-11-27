@@ -211,11 +211,17 @@ Täysi visuaalinen kuvitettu käyttöohje:
   * `Program (OLP)`: Liikeratojen opetus, lausekepuu, liikekäskyt.
   * `Simulation`: Reaaliaikainen toisto, aikajana, sykliaikalaskuri ja fyysisen robotin suoratoisto (`Stream to Arm`).
   * `Layout & Connections`: BLE- ja USB-yhteyksien hallinta, täysi nivelten liukusäädinpaneeli, pika-asennot.
-* **Monipuoliset liikekäskyt:**
-  * `PTP (Point-to-Point)`: Nivelakseleita optimoiva nopea siirtymäliike.
-  * `LIN (Linear)`: Suoraviivainen karteesinen hitsaus- tai työstörata.
+* **Monipuoliset liikekäskyt & Apurit:**
+  * `PTP (Point-to-Point)`: Nivelakseleita optimoiva nopea siirtymäliike pehmeällä S-curve interpolaatiolla.
+  * `LIN (Linear)`: Suoraviivainen karteesinen hitsaus- tai työstörata nopeusskaalatulla askelluksella.
   * `Weave (Pujotus)`: Hitsauksen siksak- tai aaltoliike säädettävällä leveydellä ja aallonpituudella.
   * `Gripper / ToolAction`: Kouran ja työkalujen ohjaus.
+  * **📦 Palletizing & Stacking Wizard (Pinoamisapuri):** Neljä automatisoitua toimintatilaa kappaleiden pinoamiseen ja purkuun (`Rivi -> Pino`, `Pino -> Rivi`, `Pino -> Pino` ja `Yksittäissiirto`) dynaamisella turvakorkeuden ja kerros-offsettien laskennalla.
+  * **Automaattinen keston laskenta:** Käskyn nopeusprosentti skaalaa suoraan siirtoaikaa ($\text{kesto} = 1500\text{ ms} \times \frac{100}{\text{nopeus } \%}$) ja suoraviivaisen liikkeen askelkokoa.
+* **Arduinon S-Curve -pehmennys:**
+  * Pehmeä kiihtyvyys nollasta (`accelStep`), tasainen huippunopeus ja $6^\circ – 8^\circ$ jarrutusramppi tärähdysten poistamiseksi.
+  * Synkronoitu moninivelliike: Kaikki 6 niveltä saapuvat tavoitteeseen samanaikaisesti.
+  * Dynaamiset nopeuskomennot sarjaportista ja BLE:stä (`SPD:xx` ja `SPEED:xx`).
 * **3D-työkalurivi ja interaktiivisuus:**
   * **Interactive Gizmo:** Raahaa kouran kärkeä vapaasti 3D-avaruudessa; kinematiikkamoottori ratkaisee nivelkulmat 60 FPS:llä.
   * **Snap TCP:** Kohdista kärki automaattisesti työkappaleen saumoihin tai kulmiin.

@@ -154,7 +154,7 @@ Tämä paneeli on etäohjelmoinnin ydin. Ohjelma rakennetaan loogisista lausekke
 - **`+ PTP (Nivelajo)`**:
   - Pisteestä toiseen siirtymä, jossa kaikki nivelet liikkuvat samanaikaisesti optimoiden liikeajan. Käytetään siirtymisessä ja lähestymisasennoissa.
 - **`+ LIN (Lineaarinen liike)`**:
-  - Kärki liikkuu suoraa viivaa pitkin karteesisessa avaruudessa. Välttämätön hitsaussaumoissa, liimauksessa ja koneistuksessa.
+  - Kärki liikkuu suoraa viivaa pitkin karteesisessa avaruudessa. Välttämätön hitsaussaumoissa, liimauksessa ja koneistuksessa. Askelkoko ja siirtonopeus skaalautuvat automaattisesti asetetun nopeusprosentin mukaan.
 - **`+ Weave (Pujotus)`**:
   - Lineaarinen liike, johon yhdistetään sini- tai siksak-muotoinen poikittaisvärähtely (täyttöhitsaus).
 - **`+ Koura (Gripper)`**:
@@ -163,6 +163,25 @@ Tämä paneeli on etäohjelmoinnin ydin. Ohjelma rakennetaan loogisista lausekke
   - Asettaa aikaviiveen (esim. $1.5\text{ s}$ osan tarttumista varten).
 - **`+ Nopeus (Speed)`**:
   - Muuttaa seuraavien liikkeiden maksiminopeutta ($1 - 100\%$).
+
+### 📦 Pick & Place ja Laviointi-/Pinoamisvelho (Palletizing & Stacking):
+Työkaluriviltä avautuva **`📦 Pick & Place -apuri`** sisältää täyden teollisuustason laviointi- ja pinoamisautomaation neljällä toimintatilalla:
+1. **`📦 Rivi -> Pino` (Pinoaminen):** Poimii kappaleet pöydältä tai syöttimestä ja pinoaa ne automaattisesti päällekkäin torniksi ($Z = Z_0 + k \times h$).
+2. **`📤 Pino -> Rivi` (Pinon purku):** Purkaa kuutiotornin huipulta alkaen ($Z_{\text{top}} \rightarrow Z_0$) ja asettelee ne suoraan siistiin riviin pöydälle.
+3. **`🏗️ Pino -> Pino` (Pinon siirto):** Siirtää koko kuutiotornin toiseen paikkaan (ottaa huipulta ja kasaa uuteen pinoon alhaalta ylös).
+4. **`➡️ Yksittäissiirto`:** Standardi 10-vaiheinen kappaleensiirto.
+
+> [!TIP]
+> **Dynaaminen turvakorkeus ($Z_{\text{safe}}$):** Apuri laskee liikeradoille automaattisesti turvakorkeuden aina **koko pinon yläpuolelle**. Robotti ei koskaan kolhi tai kaada jo pinottuja kuutioita sivulta päin siirtyessään!
+
+### Liikenopeuden (%) ja kestoajan (ms) automaattinen laskenta:
+Lausekepuun sarakkeessa **Speed / Duration** ilmoitetaan sekä nopeusprosentti että liikkeen kestoaika millisekunteina (esim. `50% (3000 ms)`):
+* Ohjelma laskee kestoajan automaattisesti teollisuuskaavalla:
+  $$\text{Kesto (ms)} = 1500\text{ ms} \times \frac{100}{\text{Nopeus } \%}$$
+* **100% nopeus:** $\rightarrow 1500\text{ ms}$ (1,5 s – normaali teollisuusnopeus)
+* **50% nopeus:** $\rightarrow 3000\text{ ms}$ (3,0 s – puolet hitaampi ja rauhallinen)
+* **25% nopeus:** $\rightarrow 6000\text{ ms}$ (6,0 s – hidas ja tarkka siirto)
+* **Muokkaus:** Tuplaklikkaa mitä tahansa lausekeriviä OLP-puussa syöttääksesi uuden nopeusprosentin; kestoaika ja simulaation liikenopeus päivittyvät heti lennossa!
 
 ### Ohjelmarakenteen hallinta:
 - **`Opetus (Teach)`**: Päivittää valitun pisteen koordinaatit vastaamaan robotin nykyistä asentoa.
@@ -227,6 +246,13 @@ Robot OLP Studiossa on kaksi käsiajotapaa: kompakti karteesinen ajo ja täysi n
   - `Valmis (Ready)`: Valmiusasento kappaleen yläpuolella.
   - `Kurotus (Reach)`: Vaakasuora kurotus eteenpäin.
   - `Poiminta (Pick)`: Pystysuora tartunta-asento pöytätasoon.
+
+### 8.3 Arduinon S-Curve -pehmennys & Synkronoitu moninivelliike
+Fyysisen robotin moottoriohjaus sisältää teollisuusrobottien käyttämän **pehmeän kiihtyvyys- ja jarrutusrampin (S-Curve)**:
+* **🌊 Pehmeä liikkeellelähtö (Soft Acceleration):** Servot eivät rykäise täydellä nopeudella, vaan kiihtyvät tasaisesti nollasta ramppiparametrilla `accelStep = 0.015`.
+* **🪶 Pehmeä jarrutus (Deceleration Ramp):** Noin $6^\circ – 8^\circ$ ennen tavoitetta nopeus vaimenee tasaisesti nollaan estäen tärähdykset ja hammasrattaiden kulumisen.
+* **🤝 Synkronoitu moninivelajo (Coordinated Multi-Axis Motion):** Jos useampi nivel kääntyy yhtä aikaa (esim. Olkapää $60^\circ$ ja Ranne $15^\circ$), Arduino hidastaa lyhyemmän matkan tekevää niveltä suhteessa niin, että **kaikki 6 niveltä aloittavat ja saapuvat tavoitteeseen täsmälleen samaan aikaan**.
+* **⚡ Dynaamiset nopeuskomennot:** Sarjaportin ja BLE-yhteyden kautta voidaan lähettää lennosta nopeuskomentoja (esim. `SPD:35` tai `SPEED:50`) säätämään maksiminopeutta ilman koodin uudelleenlatausta.
 
 ---
 
