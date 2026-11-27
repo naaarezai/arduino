@@ -8,11 +8,11 @@ import numpy as np
 from src.core.program import RobotProgram, TrajectoryFrame
 from src.ui.qt_compat import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
-    QProgressBar, QSlider, QGroupBox, QTimer, Qt, QCheckBox
+    QProgressBar, QSlider, QGroupBox, QTimer, Qt, QCheckBox, QFrame
 )
 
 
-class SimulationControlPanel(QGroupBox):
+class SimulationControlPanel(QFrame):
     """
     Simulation Transport & Execution panel inspired by Visual Components Simulation tab.
     """
@@ -25,7 +25,7 @@ class SimulationControlPanel(QGroupBox):
                  on_weld_tick_fn: Optional[Callable[[List[int]], None]] = None,
                  on_clear_weld_fn: Optional[Callable[[], None]] = None,
                  parent=None):
-        super().__init__("Simulation Execution & Analysis", parent)
+        super().__init__(parent)
         self.program = program
         self.get_angles = get_angles_fn
         self.apply_angles = apply_angles_fn
@@ -48,6 +48,14 @@ class SimulationControlPanel(QGroupBox):
         self._init_ui()
 
     def _init_ui(self) -> None:
+        self.setObjectName("SimulationControlPanel")
+        self.setStyleSheet("""
+            QFrame#SimulationControlPanel {
+                background: #1e1e1e;
+                border: 1px solid #2d2d30;
+                border-radius: 4px;
+            }
+        """)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 8, 8, 8)
         layout.setSpacing(8)

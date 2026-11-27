@@ -9,11 +9,11 @@ from src.core.kinematics import RobotKinematics
 from src.ui.qt_compat import (
     QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QLabel,
     QPushButton, QSpinBox, QGroupBox, QTabWidget, QCheckBox,
-    Qt, QColor
+    Qt, QColor, QFrame
 )
 
 
-class CompactJogPanel(QGroupBox):
+class CompactJogPanel(QFrame):
     """
     Clean, space-efficient Jogging panel providing Joint (+/-) and Cartesian XYZ jogging
     plus a toggle for 3D Viewport Interactive Drag Gizmo.
@@ -24,7 +24,7 @@ class CompactJogPanel(QGroupBox):
                  apply_angles_fn: Callable[[List[int]], None],
                  on_toggle_gizmo_fn: Optional[Callable[[bool], None]] = None,
                  parent=None):
-        super().__init__("Manual Jogging Controller", parent)
+        super().__init__(parent)
         self.kinematics = kinematics
         self.get_angles = get_angles_fn
         self.apply_angles = apply_angles_fn
@@ -37,6 +37,14 @@ class CompactJogPanel(QGroupBox):
         self._init_ui()
 
     def _init_ui(self) -> None:
+        self.setObjectName("CompactJogPanel")
+        self.setStyleSheet("""
+            QFrame#CompactJogPanel {
+                background: #1e1e1e;
+                border: 1px solid #2d2d30;
+                border-radius: 4px;
+            }
+        """)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(6, 6, 6, 6)
         layout.setSpacing(6)
@@ -46,8 +54,8 @@ class CompactJogPanel(QGroupBox):
         self.jog_tabs.setStyleSheet("""
             QTabWidget::pane { border: 1px solid #333333; background: #1e1e1e; border-radius: 3px; }
             QTabBar::tab {
-                background: #252526; color: #cccccc; padding: 5px 12px; font-size: 11px; font-weight: 600;
-                border-top-left-radius: 3px; border-top-right-radius: 3px; margin-right: 2px;
+                background: #252526; color: #cccccc; padding: 5px 14px; font-size: 11px; font-weight: 600;
+                border-top-left-radius: 3px; border-top-right-radius: 3px; margin-left: 2px; margin-right: 3px;
             }
             QTabBar::tab:selected { background: #007acc; color: #ffffff; }
             QTabBar::tab:hover:!selected { background: #2d2d30; color: #d4d4d4; }

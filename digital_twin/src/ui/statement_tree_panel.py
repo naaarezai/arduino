@@ -504,7 +504,7 @@ class PickAndPlaceDialog(QDialog):
         self.accept()
 
 
-class StatementTreePanel(QGroupBox):
+class StatementTreePanel(QFrame):
     """
     Statement Tree view mimicking the Visual Components Robot Programming / OLP interface.
     """
@@ -515,7 +515,7 @@ class StatementTreePanel(QGroupBox):
                  on_program_changed_fn: Optional[Callable[[], None]] = None,
                  on_trigger_2click_seam_fn: Optional[Callable[[], None]] = None,
                  parent=None):
-        super().__init__("Program Statement Tree (OLP)", parent)
+        super().__init__(parent)
         self.program = program
         self.get_current_angles = get_current_angles_fn
         self.apply_angles = apply_angles_fn
@@ -534,6 +534,14 @@ class StatementTreePanel(QGroupBox):
         QShortcut(QKeySequence("Ctrl+D"), self, self._duplicate_selected)
 
     def _init_ui(self) -> None:
+        self.setObjectName("StatementTreePanel")
+        self.setStyleSheet("""
+            QFrame#StatementTreePanel {
+                background: #181818;
+                border: 1px solid #2d2d30;
+                border-radius: 4px;
+            }
+        """)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(8, 8, 8, 8)
         layout.setSpacing(6)
