@@ -360,7 +360,7 @@ class ConnectionBar(QFrame):
         self.status_badge.setStyleSheet("""
             QLabel {
                 background: #263238;
-                color: #90a4ae;
+                color: #eceff1;
                 font-weight: bold;
                 padding: 5px 12px;
                 border-radius: 12px;

@@ -29,7 +29,7 @@ class CalibrationDialog(QDialog):
                 background: #252526; color: #ffffff; border: 1px solid #3f3f46;
                 border-radius: 3px; padding: 3px 6px; font-weight: 600; font-size: 11px; min-width: 60px;
             }
-            QCheckBox { color: #858585; font-size: 11px; }
+            QCheckBox { color: #ffffff; font-weight: 500; font-size: 11px; }
             QCheckBox:hover { color: #ffffff; }
         """)
         self.calibration = calibration
@@ -53,7 +53,7 @@ class CalibrationDialog(QDialog):
             "eikä servojen muovirattaita tarvitse irrottaa ja kiinnittää uudelleen."
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet("color: #858585; font-size: 11px;")
+        desc.setStyleSheet("color: #cccccc; font-size: 11px;")
         layout.addWidget(desc)
 
         grid = QGridLayout()

@@ -16,6 +16,7 @@ if "QT_API" not in os.environ:
 
 from src.ui.qt_compat import QApplication, QPalette, QColor, Qt
 from src.ui.main_window import MainWindow
+from src.resources.icons import get_theme_icons
 
 
 def setup_dark_theme(app: QApplication) -> None:
@@ -39,20 +40,125 @@ def setup_dark_theme(app: QApplication) -> None:
 
     app.setPalette(palette)
 
-    # Clean typography and subtle border styling across all widgets
-    app.setStyleSheet("""
-        QWidget {
+    chk_icon, radio_icon = get_theme_icons()
+
+    # Clean typography, high-contrast controls, and visible checkmarks across all widgets
+    app.setStyleSheet(f"""
+        QWidget {{
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-size: 11px;
             color: #d4d4d4;
-        }
-        QToolTip {
+        }}
+        QToolTip {{
             background-color: #252526;
             color: #ffffff;
             border: 1px solid #3f3f46;
             padding: 4px 8px;
             border-radius: 3px;
-        }
+        }}
+        QCheckBox {{
+            color: #e0e0e0;
+            font-size: 11px;
+            font-weight: 500;
+            spacing: 7px;
+        }}
+        QCheckBox:hover {{
+            color: #ffffff;
+        }}
+        QCheckBox::indicator {{
+            width: 15px;
+            height: 15px;
+            border: 1.5px solid #71717a;
+            border-radius: 3px;
+            background-color: #27272a;
+        }}
+        QCheckBox::indicator:hover {{
+            border: 1.5px solid #0098ff;
+            background-color: #3f3f46;
+        }}
+        QCheckBox::indicator:checked {{
+            border: 1.5px solid #38bdf8;
+            background-color: #007acc;
+            image: url({chk_icon});
+        }}
+        QCheckBox::indicator:checked:hover {{
+            border: 1.5px solid #7dd3fc;
+            background-color: #0098ff;
+        }}
+        QCheckBox:disabled {{
+            color: #666666;
+        }}
+        QCheckBox::indicator:disabled {{
+            border: 1px solid #3f3f46;
+            background-color: #1e1e1e;
+        }}
+        QRadioButton {{
+            color: #e0e0e0;
+            font-size: 11px;
+            font-weight: 500;
+            spacing: 7px;
+        }}
+        QRadioButton:hover {{
+            color: #ffffff;
+        }}
+        QRadioButton::indicator {{
+            width: 15px;
+            height: 15px;
+            border: 1.5px solid #71717a;
+            border-radius: 8px;
+            background-color: #27272a;
+        }}
+        QRadioButton::indicator:hover {{
+            border: 1.5px solid #0098ff;
+            background-color: #3f3f46;
+        }}
+        QRadioButton::indicator:checked {{
+            border: 1.5px solid #38bdf8;
+            background-color: #007acc;
+            image: url({radio_icon});
+        }}
+        QRadioButton::indicator:checked:hover {{
+            border: 1.5px solid #7dd3fc;
+            background-color: #0098ff;
+        }}
+        QHeaderView::section {{
+            background: #252526;
+            color: #e0e0e0;
+            font-weight: 600;
+            font-size: 11px;
+            border: 1px solid #333333;
+            padding: 4px;
+        }}
+        QScrollBar:vertical {{
+            background: #1e1e1e;
+            width: 10px;
+            margin: 0px;
+        }}
+        QScrollBar::handle:vertical {{
+            background: #424242;
+            min-height: 20px;
+            border-radius: 5px;
+        }}
+        QScrollBar::handle:vertical:hover {{
+            background: #616161;
+        }}
+        QScrollBar:horizontal {{
+            background: #1e1e1e;
+            height: 10px;
+            margin: 0px;
+        }}
+        QScrollBar::handle:horizontal {{
+            background: #424242;
+            min-width: 20px;
+            border-radius: 5px;
+        }}
+        QScrollBar::handle:horizontal:hover {{
+            background: #616161;
+        }}
+        QScrollBar::add-line, QScrollBar::sub-line {{
+            width: 0px;
+            height: 0px;
+        }}
     """)
 
 
@@ -69,4 +175,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

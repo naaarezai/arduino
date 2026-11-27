@@ -88,7 +88,7 @@ class SliderPanel(QGroupBox):
             # Invert checkbox
             chk_inv = QCheckBox("Inv")
             chk_inv.setToolTip(f"Käännä servon {i+1} pyörimissuunta (180 - kulma)")
-            chk_inv.setStyleSheet("color: #90a4ae; font-size: 11px;")
+            chk_inv.setStyleSheet("color: #ffffff; font-weight: 600; font-size: 11px;")
             if i in (1, 2, 3):  # Servos 2, 3, 4 (Shoulder, Elbow, Wrist Pitch) inverted to match physical robot
                 chk_inv.setChecked(True)
 

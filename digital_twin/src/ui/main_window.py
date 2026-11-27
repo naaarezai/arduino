@@ -118,8 +118,8 @@ class MainWindow(QMainWindow):
             btn.setCheckable(True)
             btn.setStyleSheet("""
                 QPushButton {
-                    background: #252526; color: #858585; font-weight: 600; font-size: 11px;
-                    border: 1px solid #333333; border-radius: 3px; padding: 6px 14px;
+                    background: #252526; color: #d4d4d4; font-weight: 600; font-size: 11px;
+                    border: 1px solid #3f3f46; border-radius: 3px; padding: 6px 14px;
                 }
                 QPushButton:checked {
                     background: #007acc; color: #ffffff; border-color: #0098ff;
@@ -195,7 +195,7 @@ class MainWindow(QMainWindow):
         view_bar.setSpacing(4)
 
         lbl_cam = QLabel("Camera:")
-        lbl_cam.setStyleSheet("color: #858585; font-size: 11px; font-weight: 600;")
+        lbl_cam.setStyleSheet("color: #cccccc; font-size: 11px; font-weight: 600;")
         view_bar.addWidget(lbl_cam)
 
         btn_style_cam = """
@@ -315,16 +315,6 @@ class MainWindow(QMainWindow):
         view_bar.addWidget(self.btn_2click_seam)
 
         view_bar.addStretch()
-
-        # HUD coordinate label
-        self.hud_label = QLabel("TCP: X: 0.0 mm | Y: 0.0 mm | Z: 0.0 mm | Pitch: 0.0°")
-        self.hud_label.setStyleSheet("""
-            QLabel {
-                background: #1e1e1e; color: #4fc1ff; font-family: Consolas, monospace;
-                font-weight: 600; font-size: 11px; padding: 3px 10px; border-radius: 3px; border: 1px solid #333333;
-            }
-        """)
-        view_bar.addWidget(self.hud_label)
         left_layout.addLayout(view_bar)
 
         # Joint Angles & Tool Quick Dashboard Strip
@@ -357,6 +347,16 @@ class MainWindow(QMainWindow):
         joint_hud_bar.addWidget(self.lbl_tool_badge)
 
         joint_hud_bar.addStretch()
+
+        # HUD coordinate label (balanced on the joint status bar)
+        self.hud_label = QLabel("TCP: X: 0.0 mm | Y: 0.0 mm | Z: 0.0 mm | Pitch: 0.0°")
+        self.hud_label.setStyleSheet("""
+            QLabel {
+                background: #1e1e1e; color: #4fc1ff; font-family: Consolas, monospace;
+                font-weight: 600; font-size: 11px; padding: 3px 10px; border-radius: 3px; border: 1px solid #333333;
+            }
+        """)
+        joint_hud_bar.addWidget(self.hud_label)
         left_layout.addLayout(joint_hud_bar)
 
         # 3D Viewport Widget

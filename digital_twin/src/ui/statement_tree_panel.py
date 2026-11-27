@@ -767,7 +767,7 @@ class StatementTreePanel(QGroupBox):
         self.tab_widget.setStyleSheet("""
             QTabWidget::pane { border: 1px solid #333333; background: #181818; }
             QTabBar::tab {
-                background: #252526; color: #858585; padding: 5px 12px;
+                background: #252526; color: #cccccc; padding: 5px 12px;
                 border: 1px solid #2d2d30; border-bottom: none; font-size: 11px; font-weight: 600;
             }
             QTabBar::tab:selected { background: #181818; color: #ffffff; border-top: 2px solid #007acc; }
@@ -784,9 +784,14 @@ class StatementTreePanel(QGroupBox):
         self.tree.setColumnCount(3)
         self.tree.setHeaderLabels(["Statement", "Coordinates & Joints", "Speed / Duration"])
         header = self.tree.header()
-        header.setSectionResizeMode(0, QHeaderView.ResizeToContents)
-        header.setSectionResizeMode(1, QHeaderView.Stretch)
-        header.setSectionResizeMode(2, QHeaderView.ResizeToContents)
+        header.setSectionResizeMode(0, QHeaderView.Interactive)
+        header.setSectionResizeMode(1, QHeaderView.Interactive)
+        header.setSectionResizeMode(2, QHeaderView.Interactive)
+        header.setStretchLastSection(True)
+        self.tree.setColumnWidth(0, 115)
+        self.tree.setColumnWidth(1, 330)
+        self.tree.setColumnWidth(2, 110)
+        self.tree.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.tree.setStyleSheet("""
             QTreeWidget {
                 background: #181818; color: #d4d4d4; border: 1px solid #333333;
@@ -799,8 +804,8 @@ class StatementTreePanel(QGroupBox):
                 background: #094771; color: #ffffff; font-weight: 600;
             }
             QHeaderView::section {
-                background: #252526; color: #858585; font-weight: 600;
-                border: 1px solid #2d2d30; padding: 4px; font-size: 11px;
+                background: #252526; color: #e0e0e0; font-weight: 600;
+                border: 1px solid #333333; padding: 4px; font-size: 11px;
             }
         """)
         self.tree.itemDoubleClicked.connect(self._on_item_double_clicked)
@@ -937,24 +942,40 @@ class StatementTreePanel(QGroupBox):
                 pose = self.program.kinematics.forward_kinematics([float(a) for a in stmt.angles])
                 item.setText(1, f"TCP: [{pose.tcp_x:.1f}, {pose.tcp_y:.1f}, {pose.tcp_z:.1f}] | J:{stmt.angles}")
                 item.setText(2, f"{stmt.speed_percent}% ({stmt.duration_ms} ms)")
+                item.setToolTip(0, f"Käsky {num_str}: [{tag}] {stmt.target_id}")
+                item.setToolTip(1, (
+                    f"TCP-koordinaatit: X={pose.tcp_x:.1f}, Y={pose.tcp_y:.1f}, Z={pose.tcp_z:.1f} mm | Pitch={pose.pitch_deg:.1f}°\n"
+                    f"Nivelkulmat (J1-J6): J1={stmt.angles[0]}°, J2={stmt.angles[1]}°, J3={stmt.angles[2]}°, "
+                    f"J4={stmt.angles[3]}°, J5={stmt.angles[4]}°, J6={stmt.angles[5]}°"
+                ))
+                item.setToolTip(2, f"Nopeus: {stmt.speed_percent}%\nLiikkeen kesto: {stmt.duration_ms} ms")
 
             elif isinstance(stmt, GripperStatement):
                 item.setText(0, f"{num_str}  [GRIPPER]  {stmt.action}")
                 item.setForeground(0, QColor("#10b981"))
                 item.setText(1, f"Jaw angle: {stmt.target_angle}° | {stmt.comment}")
                 item.setText(2, f"{stmt.duration_ms} ms")
+                item.setToolTip(0, f"Käsky {num_str}: [GRIPPER] {stmt.action}")
+                item.setToolTip(1, f"Kouran leuan kulma: {stmt.target_angle}° | {stmt.comment}")
+                item.setToolTip(2, f"Toiminnon kesto: {stmt.duration_ms} ms")
 
             elif isinstance(stmt, ToolActionStatement):
                 item.setText(0, f"{num_str}  [{stmt.tool_type}]  {stmt.action}")
                 item.setForeground(0, QColor("#e040fb"))
                 item.setText(1, stmt.comment)
                 item.setText(2, f"{stmt.duration_ms} ms")
+                item.setToolTip(0, f"Käsky {num_str}: [{stmt.tool_type}] {stmt.action}")
+                item.setToolTip(1, f"Kommentti: {stmt.comment}")
+                item.setToolTip(2, f"Toiminnon kesto: {stmt.duration_ms} ms")
 
             elif isinstance(stmt, DelayStatement):
                 item.setText(0, f"{num_str}  [WAIT]  {stmt.duration_ms} ms")
                 item.setForeground(0, QColor("#dcdcaa"))
                 item.setText(1, stmt.comment)
                 item.setText(2, f"{stmt.duration_ms} ms")
+                item.setToolTip(0, f"Käsky {num_str}: [WAIT] {stmt.duration_ms} ms")
+                item.setToolTip(1, f"Odotusaika: {stmt.duration_ms} ms | {stmt.comment}")
+                item.setToolTip(2, f"Odotusaika: {stmt.duration_ms} ms")
 
         if hasattr(self, "code_panel"):
             self.code_panel.refresh_code()

@@ -100,7 +100,7 @@ class SimulationControlPanel(QGroupBox):
         row_speed = QHBoxLayout()
         row_speed.setSpacing(4)
         lbl_speed = QLabel("Simulation Speed:")
-        lbl_speed.setStyleSheet("color: #858585; font-size: 11px; font-weight: 600;")
+        lbl_speed.setStyleSheet("color: #cccccc; font-size: 11px; font-weight: 600;")
         row_speed.addWidget(lbl_speed)
 
         self.speed_buttons: List[QPushButton] = []
@@ -129,7 +129,7 @@ class SimulationControlPanel(QGroupBox):
         # 3. Interactive Timeline Scrubber & Progress Bar
         time_hdr = QHBoxLayout()
         lbl_timeline = QLabel("Aikajana (Scrubber):")
-        lbl_timeline.setStyleSheet("color: #858585; font-size: 11px; font-weight: 600;")
+        lbl_timeline.setStyleSheet("color: #cccccc; font-size: 11px; font-weight: 600;")
         time_hdr.addWidget(lbl_timeline)
         self.lbl_time_val = QLabel("0.0 s / 0.0 s")
         self.lbl_time_val.setStyleSheet("color: #4fc1ff; font-family: Consolas, monospace; font-size: 11px;")
@@ -172,7 +172,7 @@ class SimulationControlPanel(QGroupBox):
         layout.addWidget(self.progress_bar)
 
         self.lbl_status = QLabel("Ready for simulation (0 statements).")
-        self.lbl_status.setStyleSheet("color: #858585; font-size: 11px;")
+        self.lbl_status.setStyleSheet("color: #cccccc; font-size: 11px;")
         layout.addWidget(self.lbl_status)
 
         # 4. Production Loop, Dry Run & Weld Trace Controls

@@ -46,7 +46,7 @@ class CompactJogPanel(QGroupBox):
         self.jog_tabs.setStyleSheet("""
             QTabWidget::pane { border: 1px solid #333333; background: #1e1e1e; border-radius: 3px; }
             QTabBar::tab {
-                background: #252526; color: #858585; padding: 5px 12px; font-size: 11px; font-weight: 600;
+                background: #252526; color: #cccccc; padding: 5px 12px; font-size: 11px; font-weight: 600;
                 border-top-left-radius: 3px; border-top-right-radius: 3px; margin-right: 2px;
             }
             QTabBar::tab:selected { background: #007acc; color: #ffffff; }
@@ -111,8 +111,9 @@ class CompactJogPanel(QGroupBox):
             btn_p5.clicked.connect(lambda _, idx=i: self._step_joint(idx, 5))
             row.addWidget(btn_p5)
 
-            chk_inv = QCheckBox("Invert")
-            chk_inv.setStyleSheet("color: #858585; font-size: 10px;")
+            chk_inv = QCheckBox("Inv")
+            chk_inv.setToolTip(f"Käännä nivelakselin J{i+1} suunta (Invert: 180° - kulma)")
+            chk_inv.setStyleSheet("color: #ffffff; font-weight: 600; font-size: 10px;")
             if i in (1, 2, 3):  # Servos 2, 3, 4 inverted
                 chk_inv.setChecked(True)
             self.invert_checkboxes.append(chk_inv)
@@ -183,7 +184,7 @@ class CompactJogPanel(QGroupBox):
             btn = QPushButton(label)
             btn.setStyleSheet("""
                 QPushButton {
-                    background: #252526; color: #858585; border: 1px solid #333333;
+                    background: #252526; color: #d4d4d4; font-weight: 600; border: 1px solid #3f3f46;
                     border-radius: 3px; padding: 3px 8px; font-size: 11px;
                 }
                 QPushButton:hover { background: #2d2d30; color: #ffffff; }

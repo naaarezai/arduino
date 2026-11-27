@@ -39,7 +39,7 @@ class XyzControllerPanel(QGroupBox):
         # 1. Step Size Selector Row
         step_box = QHBoxLayout()
         step_lbl = QLabel("Askelkoko:")
-        step_lbl.setStyleSheet("color: #90a4ae; font-size: 11px; font-weight: bold;")
+        step_lbl.setStyleSheet("color: #eceff1; font-size: 11px; font-weight: bold;")
         step_box.addWidget(step_lbl)
 
         sizes = [1.0, 5.0, 10.0, 25.0]

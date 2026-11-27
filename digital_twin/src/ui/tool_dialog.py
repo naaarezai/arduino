@@ -114,7 +114,7 @@ class ToolManagerDialog(QDialog):
         l_tcp = QVBoxLayout(grp_tcp)
 
         lbl_tcp_desc = QLabel("Koordinaatit ranteen kiinnityslaipasta (Tool Flange Z=0) työkalun kärkeen:")
-        lbl_tcp_desc.setStyleSheet("color: #858585; font-size: 10px;")
+        lbl_tcp_desc.setStyleSheet("color: #cccccc; font-size: 11px;")
         l_tcp.addWidget(lbl_tcp_desc)
 
         # X, Y, Z
