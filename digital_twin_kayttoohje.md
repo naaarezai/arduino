@@ -26,7 +26,7 @@ Tämä opas esittelee **Robot OLP Studio (6-DOF Industrial Twin)** -ohjelmiston 
 
 Robot OLP Studio toimii siltana virtuaalisen 3D-mallin ja fyysisen 6-akselisen nivelvarsirobotin välillä. Se noudattaa modernin teollisuusautomaation standardeja:
 
-- **Eteenpäin- ja käänteiskinematiikka (FK/IK)**: Robotin kärjen (TCP, Tool Center Point) laskenta $X, Y, Z$-koordinaatistossa sekä nivelkulmien $J_1 \dots J_6$ ratkaiseminen reaaliaikaisesti.
+- **Eteenpäin- ja käänteiskinematiikka (FK/IK)**: Robotin kärjen (TCP, Tool Center Point) laskenta X, Y, Z -koordinaatistossa sekä nivelkulmien J1 – J6 ratkaiseminen reaaliaikaisesti.
 - **Törmäystarkastelu & Ulottuvuusanalyysi**: Työpöydän ja kappaleiden rajapintojen seuranta sekä robotin kinemaattisen työalueen (Reach Envelope) visualisointi.
 - **Teollisuusrobotin koodivienti**: Liikeradat voidaan kääntää suoraan teollisuusrobottien ohjelmointikielille (**KUKA KRL**, **ABB RAPID**, **G-Code**).
 
@@ -44,7 +44,7 @@ Käyttöliittymä jakautuu kolmeen optimoituun työtilaan, joita vaihdetaan ylä
 > **Program (OLP)** on päänäkymä liikeratojen luomiseen ja muokkaamiseen. Vasemmalla on interaktiivinen 3D-työskentelyalue ja oikealla hierarkkinen lausekepuu (Statement Tree), pikapainikkeet liikekäskyille sekä kompakti karteesinen käsiajo.
 
 **Tärkeimmät toiminnot tässä tilassa:**
-- Pisteiden opettaminen suoraan 3D-näkymästä tai syöttämällä asteet/koordinaatit.
+- Pisteiden opettaminen suoraan 3D-näkymästä tai syöttämällä asteet ja koordinaatit.
 - Liiketyyppien valinta: `PTP` (Point-to-Point nivelajo), `LIN` (Lineaarinen suoraviiva-ajo) ja `Weave` (Hitsauspujotus).
 - Kouran (Gripper) avaaminen ja sulkeminen sekä odotusviiveiden asetus.
 - Koodin kääntäminen teollisuusrobottien syntaksiin (KUKA / ABB).
@@ -61,7 +61,7 @@ Käyttöliittymä jakautuu kolmeen optimoituun työtilaan, joita vaihdetaan ylä
 **Tärkeimmät toiminnot tässä tilassa:**
 - Ohjelman toisto reaaliajassa, tauotus ja askellus eteen/taaksepäin.
 - Aikajanalukija: liikeradan tarkastelu sekunti sekunnilta.
-- Nopeusskaalaus ($10\% - 200\%$).
+- Nopeusskaalaus (10 % – 200 %).
 - **Reaaliaikainen suoratoisto (Stream to Physical Robot)**: mahdollistaa fyysisen robotin ajamisen täsmälleen virtuaalimallin tahtiin.
 
 ---
@@ -105,8 +105,8 @@ Yläpalkki on aina näkyvissä riippumatta aktiivisesta työtilasta. Se sisält�
 ### 3D-työkalupalkin toiminnot vasemmalta oikealle:
 1. **Camera: Isometric, Top, Side**:
    - `Isometric`: Asettaa viistokuvakulman yleisnäkymää varten.
-   - `Top`: Vaihtaa kohtisuoraan ylänäkymään (helpottaa $X/Y$-linjausta).
-   - `Side`: Vaihtaa sivuprofiiliin (helpottaa korkeuksien $Z$ arviointia).
+   - `Top`: Vaihtaa kohtisuoraan ylänäkymään (helpottaa X/Y-linjausta).
+   - `Side`: Vaihtaa sivuprofiiliin (helpottaa Z-korkeuksien arviointia).
 2. **Import Part**:
    - Avaa tiedostoselaimen ulkoisten CAD-mallien (`.stl`, `.obj`, `.ply`) tuomiseksi työpöydälle.
 3. **Kappaleet (Pikavalikko)**:
@@ -116,13 +116,13 @@ Yläpalkki on aina näkyvissä riippumatta aktiivisesta työtilasta. Se sisält�
 5. **Tool & TCP...**:
    - Avaa työkalupään ja Tool Center Pointin hallinnan ([Tool Manager Dialog](#10-työkalujen-ja-tcpn-määritys)).
 6. **Reach Envelope**:
-   - Kytkee päälle/pois sinisen läpikuultavan puolipallon, joka kuvaa robotin maksimaalista kinemaattista ulottuvuutta ($R \approx 380\text{ mm}$).
+   - Kytkee päälle/pois sinisen läpikuultavan puolipallon, joka kuvaa robotin maksimaalista kinemaattista ulottuvuutta (säde R ≈ 380 mm).
 7. **Interactive Gizmo**:
    - Aktivoi 3D-interaktiivisen ohjausankkurin suoraan kouran kärkeen. Raahaamalla nuolia robottia voidaan liikuttaa vapaasti tilassa käänteiskinematiikan (IK) ohjaamana.
 8. **Snap TCP**:
    - Kohdistaa työkalun kärjen automaattisesti työkappaleen lähimpään särmään, kulmaan tai saumaan.
 9. **Koordinaattinäyttö**:
-   - Näyttää reaaliaikaisesti työkalun kärjen sijainnin: `TCP: X: ... | Y: ... | Z: ... mm` sekä nivelasteet $J_1 \dots J_6$.
+   - Näyttää reaaliaikaisesti työkalun kärjen sijainnin: `TCP: X: ... | Y: ... | Z: ... mm` sekä nivelasteet J1 – J6.
 
 ---
 
@@ -158,29 +158,29 @@ Tämä paneeli on etäohjelmoinnin ydin. Ohjelma rakennetaan loogisista lausekke
 - **`+ Weave (Pujotus)`**:
   - Lineaarinen liike, johon yhdistetään sini- tai siksak-muotoinen poikittaisvärähtely (täyttöhitsaus).
 - **`+ Koura (Gripper)`**:
-  - Kouran asennon säätö ($0^\circ = \text{auki}, 180^\circ = \text{kiinni}$).
+  - Kouran asennon säätö (0° = auki, 180° = kiinni).
 - **`+ Odotus (Wait)`**:
-  - Asettaa aikaviiveen (esim. $1.5\text{ s}$ osan tarttumista varten).
+  - Asettaa aikaviiveen (esim. 1,5 s osan tarttumista varten).
 - **`+ Nopeus (Speed)`**:
-  - Muuttaa seuraavien liikkeiden maksiminopeutta ($1 - 100\%$).
+  - Muuttaa seuraavien liikkeiden maksiminopeutta (1 % – 100 %).
 
 ### 📦 Pick & Place ja Laviointi-/Pinoamisvelho (Palletizing & Stacking):
 Työkaluriviltä avautuva **`📦 Pick & Place -apuri`** sisältää täyden teollisuustason laviointi- ja pinoamisautomaation neljällä toimintatilalla:
-1. **`📦 Rivi -> Pino` (Pinoaminen):** Poimii kappaleet pöydältä tai syöttimestä ja pinoaa ne automaattisesti päällekkäin torniksi ($Z = Z_0 + k \times h$).
-2. **`📤 Pino -> Rivi` (Pinon purku):** Purkaa kuutiotornin huipulta alkaen ($Z_{\text{top}} \rightarrow Z_0$) ja asettelee ne suoraan siistiin riviin pöydälle.
+1. **`📦 Rivi -> Pino` (Pinoaminen):** Poimii kappaleet pöydältä tai syöttimestä ja pinoaa ne automaattisesti päällekkäin torniksi (korkeus Z = Z₀ + k × h).
+2. **`📤 Pino -> Rivi` (Pinon purku):** Purkaa kuutiotornin huipulta alkaen (huipulta pöytätasoon: Z_top ➔ Z₀) ja asettelee ne suoraan siistiin riviin pöydälle.
 3. **`🏗️ Pino -> Pino` (Pinon siirto):** Siirtää koko kuutiotornin toiseen paikkaan (ottaa huipulta ja kasaa uuteen pinoon alhaalta ylös).
 4. **`➡️ Yksittäissiirto`:** Standardi 10-vaiheinen kappaleensiirto.
 
 > [!TIP]
-> **Dynaaminen turvakorkeus ($Z_{\text{safe}}$):** Apuri laskee liikeradoille automaattisesti turvakorkeuden aina **koko pinon yläpuolelle**. Robotti ei koskaan kolhi tai kaada jo pinottuja kuutioita sivulta päin siirtyessään!
+> **Dynaaminen turvakorkeus (Z_safe):** Apuri laskee liikeradoille automaattisesti turvakorkeuden aina **koko pinon yläpuolelle**. Robotti ei koskaan kolhi tai kaada jo pinottuja kuutioita sivulta päin siirtyessään!
 
 ### Liikenopeuden (%) ja kestoajan (ms) automaattinen laskenta:
 Lausekepuun sarakkeessa **Speed / Duration** ilmoitetaan sekä nopeusprosentti että liikkeen kestoaika millisekunteina (esim. `50% (3000 ms)`):
 * Ohjelma laskee kestoajan automaattisesti teollisuuskaavalla:
-  $$\text{Kesto (ms)} = 1500\text{ ms} \times \frac{100}{\text{Nopeus } \%}$$
-* **100% nopeus:** $\rightarrow 1500\text{ ms}$ (1,5 s – normaali teollisuusnopeus)
-* **50% nopeus:** $\rightarrow 3000\text{ ms}$ (3,0 s – puolet hitaampi ja rauhallinen)
-* **25% nopeus:** $\rightarrow 6000\text{ ms}$ (6,0 s – hidas ja tarkka siirto)
+  **Kesto (ms) = 1500 ms × (100 / Nopeus %)**
+* **100 % nopeus:** ➔ **1500 ms** (1,5 s – normaali teollisuusnopeus)
+* **50 % nopeus:** ➔ **3000 ms** (3,0 s – puolet hitaampi ja rauhallinen siirto)
+* **25 % nopeus:** ➔ **6000 ms** (6,0 s – hidas, tarkka ja vakaa siirto)
 * **Muokkaus:** Tuplaklikkaa mitä tahansa lausekeriviä OLP-puussa syöttääksesi uuden nopeusprosentin; kestoaika ja simulaation liikenopeus päivittyvät heti lennossa!
 
 ### Ohjelmarakenteen hallinta:
@@ -206,7 +206,7 @@ Simulaatiopaneeli mahdollistaa luodun OLP-ohjelman visuaalisen testauksen ja sen
 - **`⏮ / ⏭ Askel (Step)`**: Siirtää simulaatiota yhden käskyn tai aikayksikön kerrallaan.
 - **`Toista jatkuvasti (Loop)`**: Ajaa ohjelmaa silmukassa (esim. messuesittelyt tai kestotestit).
 - **Aikajana (Timeline Slider)**: Liukusäädin koko ohjelman aikajanan vapaaseen kelaamiseen.
-- **Nopeuskerroin**: Simulaationopeus $0.1\times - 2.0\times$.
+- **Nopeuskerroin**: Simulaationopeus 0,1× – 2,0×.
 - **`⚡ Aja fyysistä robottia (Stream to Arm)`**:
   > [!CAUTION]
   > Kun tämä kytkin on aktiivinen ja laite on yhdistetty, PC lähettää jokaisella simulaatioaskeleella reaaliaikaiset servokulmat suoraan moottoreille. Varmista aina vapaa liikealue ennen käynnistystä!
@@ -220,12 +220,12 @@ Robot OLP Studiossa on kaksi käsiajotapaa: kompakti karteesinen ajo ja täysi n
 ### 8.1 Kompakti käsiajo (Compact Jog)
 ![Kompakti Jog-paneeli](screenshots/10_compact_jog_panel.png)
 
-- **Karteesinen suuntaliike ($X, Y, Z$)**:
+- **Karteesinen suuntaliike (X, Y, Z)**:
   - `X+ / X-`: Liikuttaa kärkeä eteen/taakse työpöydällä.
   - `Y+ / Y-`: Liikuttaa kärkeä vasemmalle/oikealle.
   - `Z+ / Z-`: Nostaa tai laskee kärkeä pystysuunnassa.
   - **Askelkoko**: Valittavissa `1 mm` (hienosäätö), `10 mm` (normaali) tai `50 mm` (nopea siirto).
-- **Nivelkohtainen asteajo ($J_1 \dots J_6$)**:
+- **Nivelkohtainen asteajo (J1 – J6)**:
   - Napeilla `+` ja `-` käännetään kutakin niveltä kerrallaan askelkoon ollessa `1°`, `5°` tai `15°`.
 - **`Opetusasento (Teach Current)`**: Luo suoraan uuden käskyn nykyiseen asentoon.
 
@@ -233,16 +233,16 @@ Robot OLP Studiossa on kaksi käsiajotapaa: kompakti karteesinen ajo ja täysi n
 ![Nivelten liukusäätimet](screenshots/11_joint_sliders_presets.png)
 
 - **Liukusäätimet**:
-  - `J1 - Jalusta (Base)`: Kääntö $0^\circ \dots 180^\circ$ vaakatasossa.
-  - `J2 - Olkapää (Shoulder)`: Päävarsi eteen/taakse ($0^\circ \dots 180^\circ$).
-  - `J3 - Kyynärpää (Elbow)`: Kyynärvarsi ylös/alas ($0^\circ \dots 180^\circ$).
-  - `J4 - Ranne Pysty (Pitch)`: Työkalun kallistus ($0^\circ \dots 180^\circ$).
-  - `J5 - Ranne Kierto (Roll)`: Työkalun aksiaalinen pyöritys ($0^\circ \dots 180^\circ$).
-  - `J6 - Koura (Gripper)`: Tarttujan aukaisu ja puristus ($0^\circ \dots 180^\circ$).
+  - `J1 - Jalusta (Base)`: Kääntö 0° – 180° vaakatasossa.
+  - `J2 - Olkapää (Shoulder)`: Päävarsi eteen/taakse (0° – 180°).
+  - `J3 - Kyynärpää (Elbow)`: Kyynärvarsi ylös/alas (0° – 180°).
+  - `J4 - Ranne Pysty (Pitch)`: Työkalun kallistus (0° – 180°).
+  - `J5 - Ranne Kierto (Roll)`: Työkalun aksiaalinen pyöritys (0° – 180°).
+  - `J6 - Koura (Gripper)`: Tarttujan aukaisu ja puristus (0° – 180°).
 - **`Inv` (Invert Servo Logic)**:
-  - Kääntää ohjelmiston liikesuunnan päinvastaiseksi ($180^\circ - \text{arvo}$), jos fyysinen servomoottori on asennettu peilikuvana.
+  - Kääntää ohjelmiston liikesuunnan päinvastaiseksi (180° - asetusarvo), jos fyysinen servomoottori on asennettu peilikuvana.
 - **Pika-asennot (Quick Presets)**:
-  - `Koti (Home)`: Perusasento $[90^\circ, 90^\circ, 90^\circ, 90^\circ, 90^\circ, 20^\circ]$.
+  - `Koti (Home)`: Perusasento [90°, 90°, 90°, 90°, 90°, 20°].
   - `Valmis (Ready)`: Valmiusasento kappaleen yläpuolella.
   - `Kurotus (Reach)`: Vaakasuora kurotus eteenpäin.
   - `Poiminta (Pick)`: Pystysuora tartunta-asento pöytätasoon.
@@ -250,8 +250,8 @@ Robot OLP Studiossa on kaksi käsiajotapaa: kompakti karteesinen ajo ja täysi n
 ### 8.3 Arduinon S-Curve -pehmennys & Synkronoitu moninivelliike
 Fyysisen robotin moottoriohjaus sisältää teollisuusrobottien käyttämän **pehmeän kiihtyvyys- ja jarrutusrampin (S-Curve)**:
 * **🌊 Pehmeä liikkeellelähtö (Soft Acceleration):** Servot eivät rykäise täydellä nopeudella, vaan kiihtyvät tasaisesti nollasta ramppiparametrilla `accelStep = 0.015`.
-* **🪶 Pehmeä jarrutus (Deceleration Ramp):** Noin $6^\circ – 8^\circ$ ennen tavoitetta nopeus vaimenee tasaisesti nollaan estäen tärähdykset ja hammasrattaiden kulumisen.
-* **🤝 Synkronoitu moninivelajo (Coordinated Multi-Axis Motion):** Jos useampi nivel kääntyy yhtä aikaa (esim. Olkapää $60^\circ$ ja Ranne $15^\circ$), Arduino hidastaa lyhyemmän matkan tekevää niveltä suhteessa niin, että **kaikki 6 niveltä aloittavat ja saapuvat tavoitteeseen täsmälleen samaan aikaan**.
+* **🪶 Pehmeä jarrutus (Deceleration Ramp):** Noin 6° – 8° ennen tavoitetta nopeus vaimenee tasaisesti nollaan estäen tärähdykset ja hammasrattaiden kulumisen.
+* **🤝 Synkronoitu moninivelajo (Coordinated Multi-Axis Motion):** Jos useampi nivel kääntyy yhtä aikaa (esim. Olkapää 60° ja Ranne 15°), Arduino hidastaa lyhyemmän matkan tekevää niveltä suhteessa niin, että **kaikki 6 niveltä aloittavat ja saapuvat tavoitteeseen täsmälleen samaan aikaan**.
 * **⚡ Dynaamiset nopeuskomennot:** Sarjaportin ja BLE-yhteyden kautta voidaan lähettää lennosta nopeuskomentoja (esim. `SPD:35` tai `SPEED:50`) säätämään maksiminopeutta ilman koodin uudelleenlatausta.
 
 ---
@@ -262,8 +262,8 @@ Fyysisen robotin moottoriohjaus sisältää teollisuusrobottien käyttämän **p
 
 Kalibrointidialogi takaa, että digitaalisen kaksosen asennot vastaavat tarkasti fyysistä robottia:
 
-1. **Trim Offset ($\pm 30^\circ$)**:
-   - Kompensoi servon hammastuksen mahdollisen pienen asennusvirheen niin, että $90^\circ$ komento asettaa varren täsmälleen luotisuoraan kulmaan.
+1. **Trim Offset (±30°)**:
+   - Kompensoi servon hammastuksen mahdollisen pienen asennusvirheen niin, että 90° komento asettaa varren täsmälleen luotisuoraan kulmaan.
 2. **Min / Max -rajat (Software Limits)**:
    - Rajoittaa servojen liikealuetta mekaanisten esteiden tai johtojen kiristymisen estämiseksi.
 3. **Inversion Checkboxes**:
@@ -286,7 +286,7 @@ Robot OLP Studio tukee useita erilaisia työkalupäitä (End-Effectors):
   - `Hitsauspoltin (Welding Torch)`: Polttimen suutin ja kaasuhylsy hitsausratojen suunnitteluun.
   - `Tyhjiötarrain (Suction Cup)`: Imukuppitarrain levyjen käsittelyyn.
   - `Kynä / Piirrin (Pen Plotter)`: Tarkkaan 2D-piirtämiseen ja kalibrointikokeisiin.
-- **TCP Offset ($X, Y, Z$)**:
+- **TCP Offset (X, Y, Z)**:
   - Siirtymä robotin viimeisen laipan keskipisteestä työkalun todelliseen toimintapisteeseen (esim. hitsauslangan kärki tai kouran tartuntakeskipiste).
 - **Orientaatiokorjaus (Tool Angles)**:
   - Työkalun kallistus- ja kiertokulmat ranteeseen nähden.
@@ -299,12 +299,12 @@ Robot OLP Studio tukee useita erilaisia työkalupäitä (End-Effectors):
 
 Tässä dialogissa asetetaan työpöydälle tuodut kappaleet oikeaan asentoon suhteessa robotin jalustaan:
 
-- **Sijainti pöydällä ($X, Y, Z\text{ mm}$)**:
-  - Siirtää kappaletta pöytätasolla. Positiivinen $X$ on eteenpäin, positiivinen $Y$ vasemmalle ja $Z$ pystysuoraan ylös.
-- **Rotaatio ($Rot_Z$)**:
-  - Pyörittää työkappaletta pystyakselinsa ympäri haluttuun kulmaan ($0^\circ \dots 360^\circ$).
+- **Sijainti pöydällä (X, Y, Z mm)**:
+  - Siirtää kappaletta pöytätasolla. Positiivinen X on eteenpäin, positiivinen Y vasemmalle ja Z pystysuoraan ylös.
+- **Rotaatio (Rot Z)**:
+  - Pyörittää työkappaletta pystyakselinsa ympäri haluttuun kulmaan (0° – 360°).
 - **`Snap to Table`**:
-  - Laskee työkappaleen automaattisesti tarkasti pöydän pintaan ($Z = 0$), jolloin vältytään leijuvilta tai pöytään uppoavilta kappaleilta.
+  - Laskee työkappaleen automaattisesti tarkasti pöydän pintaan (Z = 0 mm), jolloin vältytään leijuvilta tai pöytään uppoavilta kappaleilta.
 - **`Poista kappale`**:
   - Tyhjentää kiinnittimen solusta.
 

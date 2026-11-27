@@ -171,9 +171,9 @@ def process_images_and_captions(html: str) -> str:
     return img_pattern.sub(repl, html)
 
 def process_math(text: str) -> str:
-    """Replaces inline and block LaTeX math with elegant HTML representation."""
-    # Specific equations
-    text = text.replace(r'$$\text{Kesto (ms)} = 1500\text{ ms} \times \frac{100}{\text{Nopeus } \%}$$',
+    """Formats formula blocks into elegant UI callout cards."""
+    # Format speed duration formula block
+    text = text.replace(r'**Kesto (ms) = 1500 ms × (100 / Nopeus %)**',
         '''<div class="math-block">
             <span class="math-label">Kaava 1 (Liikekesto):</span>
             <div class="math-eq">
@@ -181,32 +181,16 @@ def process_math(text: str) -> str:
             </div>
         </div>''')
 
-    text = re.sub(r'\$Z = Z_\\text\{top\} \\rightarrow Z_0\$', '<code>Z<sub>top</sub> ➔ Z<sub>0</sub></code>', text)
-    text = re.sub(r'\$Z = Z_0 \+ k \\times h\$', '<code>Z = Z<sub>0</sub> + k &times; h</code>', text)
-    text = re.sub(r'\$Z_\\text\{safe\}\$', '<code>Z<sub>safe</sub></code>', text)
-    text = re.sub(r'\$X, Y, Z\$-koordinaatistossa', '<code>X, Y, Z</code>-koordinaatistossa', text)
-    text = re.sub(r'\$X, Y, Z\\text\{ mm\}\$', '<code>X, Y, Z (mm)</code>', text)
-    text = re.sub(r'\$X, Y, Z\$', '<code>X, Y, Z</code>', text)
-    text = re.sub(r'\$J_1 \\dots J_6\$', '<code>J<sub>1</sub> ... J<sub>6</sub></code>', text)
-    text = re.sub(r'\$10\\% - 200\\%\$', '<code>10% - 200%</code>', text)
-    text = re.sub(r'\$X/Y\$-linjausta', '<code>X / Y</code> -linjausta', text)
-    text = re.sub(r'\$Z\$ arviointia', '<code>Z</code> -korkeuden arviointia', text)
-    text = re.sub(r'\$R \\approx 380\\text\{ mm\}\$', '<code>R &asymp; 380 mm</code>', text)
-    text = re.sub(r'\$0^\\circ = \\text\{auki\}, 180^\\circ = \\text\{kiinni\}\$', '<code>0&deg; (auki) ... 180&deg; (kiinni)</code>', text)
-    text = re.sub(r'\$1.5\\text\{ s\}\$', '<code>1.5 s</code>', text)
-    text = re.sub(r'\$1 - 100\\%\$', '<code>1% - 100%</code>', text)
-    text = re.sub(r'\$0\.1\\times - 2\.0\\times\$', '<code>0.1&times; - 2.0&times;</code>', text)
-    text = re.sub(r'\$0^\\circ \\dots 180^\\circ\$', '<code>0&deg; ... 180&deg;</code>', text)
-    text = re.sub(r'\$0^\\circ \\dots 360^\\circ\$', '<code>0&deg; ... 360&deg;</code>', text)
-    text = re.sub(r'\$180^\\circ - \\text\{arvo\}\$', '<code>180&deg; - arvo</code>', text)
-    text = re.sub(r'\\pm 30^\\circ', '&plusmn;30&deg;', text)
-    text = re.sub(r'\[90\^\\circ, 90\^\\circ, 90\^\\circ, 90\^\\circ, 90\^\\circ, 20\^\\circ\]', '[90&deg;, 90&deg;, 90&deg;, 90&deg;, 90&deg;, 20&deg;]', text)
-    text = re.sub(r'6\^\\circ – 8\^\\circ', '6&deg; &ndash; 8&deg;', text)
-    text = re.sub(r'60\^\\circ', '60&deg;', text)
-    text = re.sub(r'15\^\\circ', '15&deg;', text)
-    text = re.sub(r'90\^\\circ', '90&deg;', text)
-    text = re.sub(r'\$Rot_Z\$', '<code>Rot<sub>Z</sub></code>', text)
-    text = re.sub(r'\$Z = 0\$', '<code>Z = 0</code>', text)
+    # General cleanup for any accidental remaining LaTeX artifacts
+    text = re.sub(r'\\text\{([^}]+)\}', r'\1', text)
+    text = re.sub(r'\\rightarrow', '➔', text)
+    text = re.sub(r'\\approx', '≈', text)
+    text = re.sub(r'\\pm', '±', text)
+    text = re.sub(r'\\circ', '°', text)
+    text = re.sub(r'\\times', '×', text)
+    text = text.replace('$', '')
+
+    return text
 
     return text
 
